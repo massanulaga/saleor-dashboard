@@ -23694,6 +23694,74 @@ export type ProductPricingInfo = {
 };
 
 /**
+ * A question a shopper asked about a product, with the staff answer once given.
+ *
+ * Added in Saleor 3.24.
+ */
+export type ProductQuestion = {
+  __typename: 'ProductQuestion';
+  /** The answer text. Empty until a staff member answers. */
+  answer: Scalars['String']['output'];
+  /**
+   * The shopper who asked the question. Visible only to staff with the manage products permission.
+   *
+   * Added in Saleor 3.24.
+   *
+   * Requires one of the following permissions: MANAGE_PRODUCTS.
+   */
+  asker: Maybe<User>;
+  /**
+   * The first name of the shopper who asked the question. Null when the shopper has no first name.
+   *
+   * Added in Saleor 3.24.
+   */
+  askerFirstName: Maybe<Scalars['String']['output']>;
+  /** When the question was submitted. */
+  createdAt: Scalars['DateTime']['output'];
+  /** The ID of the question. */
+  id: Scalars['ID']['output'];
+  /**
+   * The product the question was asked about. Visible only to staff with the manage products permission.
+   *
+   * Added in Saleor 3.24.
+   *
+   * Requires one of the following permissions: MANAGE_PRODUCTS.
+   */
+  product: Maybe<Product>;
+  /** The moderation status of the question. */
+  status: ProductQuestionStatus;
+  /** The question text. */
+  text: Scalars['String']['output'];
+};
+
+/**
+ * Represents a connection to a list of product questions.
+ *
+ * Added in Saleor 3.24.
+ */
+export type ProductQuestionCountableConnection = {
+  __typename: 'ProductQuestionCountableConnection';
+  edges: Array<ProductQuestionCountableEdge>;
+  /** Pagination data for this connection. */
+  pageInfo: PageInfo;
+  /** A total count of items in the collection. */
+  totalCount: Maybe<Scalars['Int']['output']>;
+};
+
+export type ProductQuestionCountableEdge = {
+  __typename: 'ProductQuestionCountableEdge';
+  /** A cursor for use in pagination. */
+  cursor: Scalars['String']['output'];
+  /** The item at the end of the edge. */
+  node: ProductQuestion;
+};
+
+export type ProductQuestionStatus =
+  | 'HIDDEN'
+  | 'PUBLISHED'
+  | 'WAITING';
+
+/**
  * Reorder product attribute values.
  *
  * Requires one of the following permissions: MANAGE_PRODUCTS.
@@ -26772,6 +26840,14 @@ export type Query = {
   /** Return information about the shop. */
   shop: Shop;
   /**
+   * List of questions asked about any product, newest first. Available only to staff with the manage products permission.
+   *
+   * Added in Saleor 3.24.
+   *
+   * Requires one of the following permissions: MANAGE_PRODUCTS.
+   */
+  staffProductQuestions: Maybe<ProductQuestionCountableConnection>;
+  /**
    * List of the shop's staff users.
    *
    * Requires one of the following permissions: MANAGE_STAFF.
@@ -27385,6 +27461,15 @@ export type QueryShippingZonesArgs = {
   filter: InputMaybe<ShippingZoneFilterInput>;
   first: InputMaybe<Scalars['Int']['input']>;
   last: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryStaffProductQuestionsArgs = {
+  after: InputMaybe<Scalars['String']['input']>;
+  before: InputMaybe<Scalars['String']['input']>;
+  first: InputMaybe<Scalars['Int']['input']>;
+  last: InputMaybe<Scalars['Int']['input']>;
+  status: InputMaybe<ProductQuestionStatus>;
 };
 
 

@@ -1747,6 +1747,34 @@ type Query {
   ): User @doc(category: "Users")
   _entities(representations: [_Any!]!): [_Entity]
   _service: _Service
+
+  """
+  List of questions asked about any product, newest first. Available only to staff with the manage products permission.
+  
+  Added in Saleor 3.24.
+  
+  Requires one of the following permissions: MANAGE_PRODUCTS.
+  """
+  staffProductQuestions(
+    """Only questions with this status. Omit to list every status."""
+    status: ProductQuestionStatus
+
+    """Return the elements in the list that come before the specified cursor."""
+    before: String
+
+    """Return the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+    """
+    first: Int
+
+    """
+    Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+    """
+    last: Int
+  ): ProductQuestionCountableConnection @doc(category: "Products")
 }
 
 """Webhook."""
@@ -40395,4 +40423,79 @@ union _Entity = App | PageType | Address | User | Group | ProductVariant | Produ
 """_Service manifest as defined by Federation spec."""
 type _Service {
   sdl: String
+}
+
+"""
+A question a shopper asked about a product, with the staff answer once given.
+
+Added in Saleor 3.24.
+"""
+type ProductQuestion @doc(category: "Products") {
+  """The ID of the question."""
+  id: ID!
+
+  """The question text."""
+  text: String!
+
+  """The answer text. Empty until a staff member answers."""
+  answer: String!
+
+  """The moderation status of the question."""
+  status: ProductQuestionStatus!
+
+  """
+  The first name of the shopper who asked the question. Null when the shopper has no first name.
+  
+  Added in Saleor 3.24.
+  """
+  askerFirstName: String
+
+  """
+  The shopper who asked the question. Visible only to staff with the manage products permission.
+  
+  Added in Saleor 3.24.
+  
+  Requires one of the following permissions: MANAGE_PRODUCTS.
+  """
+  asker: User
+
+  """When the question was submitted."""
+  createdAt: DateTime!
+
+  """
+  The product the question was asked about. Visible only to staff with the manage products permission.
+  
+  Added in Saleor 3.24.
+  
+  Requires one of the following permissions: MANAGE_PRODUCTS.
+  """
+  product: Product
+}
+
+enum ProductQuestionStatus {
+  WAITING
+  PUBLISHED
+  HIDDEN
+}
+
+"""
+Represents a connection to a list of product questions.
+
+Added in Saleor 3.24.
+"""
+type ProductQuestionCountableConnection @doc(category: "Products") {
+  """Pagination data for this connection."""
+  pageInfo: PageInfo!
+  edges: [ProductQuestionCountableEdge!]!
+
+  """A total count of items in the collection."""
+  totalCount: Int
+}
+
+type ProductQuestionCountableEdge @doc(category: "Products") {
+  """The item at the end of the edge."""
+  node: ProductQuestion!
+
+  """A cursor for use in pagination."""
+  cursor: String!
 }

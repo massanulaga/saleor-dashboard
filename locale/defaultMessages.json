@@ -442,6 +442,10 @@
     "context": "customer detail sidebar, customer type combobox label",
     "string": "Type"
   },
+  "/Pe/yJ": {
+    "context": "questions list empty state for all tab",
+    "string": "No questions."
+  },
   "/QIOpX": {
     "context": "error when fetching all variants for duplicate detection fails",
     "string": "Could not load existing variants. Close the dialog and try again before generating."
@@ -1608,6 +1612,10 @@
   "3fgyFh": {
     "context": "order history message",
     "string": "Payment was refunded"
+  },
+  "3gekmD": {
+    "context": "questions tab with every question",
+    "string": "All"
   },
   "3jdRNZ": {
     "context": "promotion status filter scheduled",
@@ -4404,6 +4412,10 @@
     "context": "toast heading when an action got no answer because Saleor could not be reached",
     "string": "No answer from Saleor"
   },
+  "D+Motf": {
+    "context": "questions list status column header",
+    "string": "Status"
+  },
   "D+Nw8P": {
     "context": "customer email verification status",
     "string": "Unverified"
@@ -6518,6 +6530,10 @@
   "KJPsls": {
     "context": "Tooltip line showing UTC timestamp of a problem event",
     "string": "UTC: {time}"
+  },
+  "KKfyg1": {
+    "context": "questions list page heading",
+    "string": "Questions"
   },
   "KLEQGN": {
     "context": "Product availability status when publication is scheduled",
@@ -10157,6 +10173,10 @@
     "context": "gift card sidebar, intro when only assignedToEmail is set",
     "string": "Restricted to {email}. No customer account is linked — typically from guest checkout. Assign a customer to attach an account, or remove the restriction."
   },
+  "X37mMf": {
+    "context": "questions list question text column header",
+    "string": "Question"
+  },
   "X4+lB+": {
     "context": "link to tax classes settings",
     "string": "Tax settings"
@@ -10261,6 +10281,10 @@
   },
   "XJm60a": {
     "string": "Manually change permission for the extension."
+  },
+  "XK5tEh": {
+    "context": "questions section name",
+    "string": "Questions"
   },
   "XL64mm": {
     "string": "Open this menu in GraphiQL"
@@ -12153,6 +12177,10 @@
   "dLvcnv": {
     "context": "button to open order-level granted refund editor",
     "string": "Review refund"
+  },
+  "dM79ct": {
+    "context": "questions tab with published questions",
+    "string": "Published"
   },
   "dM86a2": {
     "string": "No categories found"
@@ -14310,6 +14338,10 @@
     "context": "placeholder for SKU prefix input",
     "string": "e.g. SHIRT"
   },
+  "keSOxl": {
+    "context": "questions tab with hidden questions",
+    "string": "Hidden"
+  },
   "kfvvnM": {
     "string": "Provided amount cannot exceed charged amount for the selected transaction"
   },
@@ -14354,6 +14386,10 @@
   },
   "kr1PlW": {
     "string": "Expand or restrict extension permissions to access certain part of Saleor system."
+  },
+  "krBjao": {
+    "context": "questions list product column header",
+    "string": "Product"
   },
   "krer6Z": {
     "string": "Features preview"
@@ -14726,6 +14762,10 @@
   },
   "lwjzVj": {
     "string": "Edit order"
+  },
+  "lx3MbM": {
+    "context": "questions list ask time column header",
+    "string": "Asked"
   },
   "lxP7Rb": {
     "context": "warning notification when some product image uploads in a batch failed",
@@ -16446,6 +16486,10 @@
     "context": "staff notification title",
     "string": "Staff order confirmation"
   },
+  "rNxluQ": {
+    "context": "questions tab with unanswered or unpublished questions",
+    "string": "Waiting"
+  },
   "rPAbtu": {
     "context": "order-level validation error without field name in address edit dialog",
     "string": "Order validation failed: {details}. This is not an address field error — fix the order record before addresses can be saved."
@@ -18086,6 +18130,10 @@
     "context": "relative time",
     "string": "just now"
   },
+  "wPG6Wr": {
+    "context": "questions list empty state for hidden tab",
+    "string": "No hidden questions."
+  },
   "wS1Wms": {
     "context": "seo title field hint",
     "string": "Title tag shown in browser tabs and search results"
@@ -18573,8 +18621,16 @@
     "context": "warehouse shipping zones assign partial or failed",
     "string": "Could not update every shipping zone"
   },
+  "y5K9Xh": {
+    "context": "questions list empty state for published tab",
+    "string": "No published questions."
+  },
   "y7/amd": {
     "string": "Current return reasons from"
+  },
+  "y7C64D": {
+    "context": "questions list empty state for waiting tab",
+    "string": "No waiting questions."
   },
   "y7mfbl": {
     "string": "Currently, there are no countries assigned to this shipping zone"

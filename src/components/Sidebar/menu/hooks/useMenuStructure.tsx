@@ -43,6 +43,7 @@ import { injectNavigationPins } from "@dashboard/navigationPins/injectNavigation
 import { orderDraftListUrl, orderListUrl } from "@dashboard/orders/urls";
 import { productListUrl } from "@dashboard/products/urls";
 import { productTypeListUrl } from "@dashboard/productTypes/urls";
+import { questionListUrl } from "@dashboard/questions/urls";
 import { Ripple } from "@dashboard/ripples/components/Ripple";
 import { SearchShortcut } from "@dashboard/search/SearchShortcut";
 import { searchPermissions } from "@dashboard/search/useCanSearch";
@@ -50,7 +51,7 @@ import { menuListUrl } from "@dashboard/structures/urls";
 import { languageListUrl } from "@dashboard/translations/urls";
 import { Box, Text } from "@saleor/macaw-ui-next";
 import isEmpty from "lodash/isEmpty";
-import { Search, Star } from "lucide-react";
+import { MessageCircle, Search, Star } from "lucide-react";
 import { useIntl } from "react-intl";
 
 import { SidebarIconSlot } from "../../SidebarIconSlot";
@@ -239,6 +240,14 @@ export function useMenuStructure() {
       id: "orders",
       url: orderListUrl(),
       type: "itemGroup",
+    },
+    {
+      icon: renderIcon(<MessageCircle {...navigationLucideIconProps} />),
+      label: intl.formatMessage(sectionNames.questions),
+      permissions: [PermissionEnum.MANAGE_PRODUCTS],
+      id: "questions",
+      url: questionListUrl(),
+      type: "item",
     },
     {
       children: [
