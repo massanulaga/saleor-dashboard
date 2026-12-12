@@ -19420,6 +19420,66 @@ export function useProductVariantGeneratorExistingVariantsLazyQuery(baseOptions?
 export type ProductVariantGeneratorExistingVariantsQueryHookResult = ReturnType<typeof useProductVariantGeneratorExistingVariantsQuery>;
 export type ProductVariantGeneratorExistingVariantsLazyQueryHookResult = ReturnType<typeof useProductVariantGeneratorExistingVariantsLazyQuery>;
 export type ProductVariantGeneratorExistingVariantsQueryResult = Apollo.QueryResult<Types.ProductVariantGeneratorExistingVariantsQuery, Types.ProductVariantGeneratorExistingVariantsQueryVariables>;
+export const StaffProductQuestionsDocument = gql`
+    query StaffProductQuestions($status: ProductQuestionStatus, $first: Int, $after: String, $last: Int, $before: String) {
+  staffProductQuestions(
+    status: $status
+    first: $first
+    after: $after
+    last: $last
+    before: $before
+  ) {
+    edges {
+      node {
+        id
+        createdAt
+        product {
+          id
+          name
+        }
+      }
+    }
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+    }
+  }
+}
+    `;
+
+/**
+ * __useStaffProductQuestionsQuery__
+ *
+ * To run a query within a React component, call `useStaffProductQuestionsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useStaffProductQuestionsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useStaffProductQuestionsQuery({
+ *   variables: {
+ *      status: // value for 'status'
+ *      first: // value for 'first'
+ *      after: // value for 'after'
+ *      last: // value for 'last'
+ *      before: // value for 'before'
+ *   },
+ * });
+ */
+export function useStaffProductQuestionsQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<Types.StaffProductQuestionsQuery, Types.StaffProductQuestionsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useQuery<Types.StaffProductQuestionsQuery, Types.StaffProductQuestionsQueryVariables>(StaffProductQuestionsDocument, options);
+      }
+export function useStaffProductQuestionsLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<Types.StaffProductQuestionsQuery, Types.StaffProductQuestionsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useLazyQuery<Types.StaffProductQuestionsQuery, Types.StaffProductQuestionsQueryVariables>(StaffProductQuestionsDocument, options);
+        }
+export type StaffProductQuestionsQueryHookResult = ReturnType<typeof useStaffProductQuestionsQuery>;
+export type StaffProductQuestionsLazyQueryHookResult = ReturnType<typeof useStaffProductQuestionsLazyQuery>;
+export type StaffProductQuestionsQueryResult = Apollo.QueryResult<Types.StaffProductQuestionsQuery, Types.StaffProductQuestionsQueryVariables>;
 export const RefundSettingsUpdateDocument = gql`
     mutation RefundSettingsUpdate($refundSettingsInput: RefundSettingsUpdateInput!) {
   refundSettingsUpdate(input: $refundSettingsInput) {

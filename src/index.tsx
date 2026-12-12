@@ -90,6 +90,7 @@ const OrdersSection = lazy(() => import("./orders"));
 const OrderSettingsSection = lazy(() => import("./orders/views/OrderSettings"));
 const PermissionGroupSection = lazy(() => import("./permissionGroups"));
 const ProductSection = lazy(() => import("./products"));
+const QuestionSection = lazy(() => import("./questions"));
 const ProductTypesSection = lazy(() => import("./productTypes"));
 const SearchSection = lazy(() => import("./search"));
 const ShippingSection = lazy(() => import("./shipping"));
@@ -311,6 +312,11 @@ const Routes = () => {
                         permissions={[PermissionEnum.MANAGE_PRODUCTS]}
                         path="/products"
                         component={ProductSection}
+                      />
+                      <SectionRoute
+                        permissions={[PermissionEnum.MANAGE_PRODUCTS]}
+                        path="/questions"
+                        component={QuestionSection}
                       />
                       <SectionRoute
                         permissions={[PermissionEnum.MANAGE_PRODUCT_TYPES_AND_ATTRIBUTES]}

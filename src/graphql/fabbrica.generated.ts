@@ -819,6 +819,9 @@ import type {
   ProductMetadataUpdated,
   ProductOrder,
   ProductPricingInfo,
+  ProductQuestion,
+  ProductQuestionCountableConnection,
+  ProductQuestionCountableEdge,
   ProductReorderAttributeValues,
   ProductStockFilterInput,
   ProductTranslatableContent,
@@ -26764,6 +26767,102 @@ export const defineProductPricingInfoFactory: DefineTypeFactoryInterface<
 > = defineTypeFactory;
 
 /**
+ * A question a shopper asked about a product, with the staff answer once given.
+ *
+ * Added in Saleor 3.24.
+ */
+export type OptionalProductQuestion = {
+  __typename?: 'ProductQuestion';
+  /** The answer text. Empty until a staff member answers. */
+  answer?: ProductQuestion['answer'] | undefined;
+  /**
+ * The shopper who asked the question. Visible only to staff with the manage products permission.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: MANAGE_PRODUCTS.
+ */
+  asker?: Maybe<OptionalUser> | undefined;
+  /**
+ * The first name of the shopper who asked the question. Null when the shopper has no first name.
+ *
+ * Added in Saleor 3.24.
+ */
+  askerFirstName?: ProductQuestion['askerFirstName'] | undefined;
+  /** When the question was submitted. */
+  createdAt?: ProductQuestion['createdAt'] | undefined;
+  /** The ID of the question. */
+  id?: ProductQuestion['id'] | undefined;
+  /**
+ * The product the question was asked about. Visible only to staff with the manage products permission.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: MANAGE_PRODUCTS.
+ */
+  product?: Maybe<OptionalProduct> | undefined;
+  /** The moderation status of the question. */
+  status?: ProductQuestion['status'] | undefined;
+  /** The question text. */
+  text?: ProductQuestion['text'] | undefined;
+};
+
+/**
+ * Define factory for {@link ProductQuestion} model.
+ *
+ * @param options
+ * @returns factory {@link ProductQuestionFactoryInterface}
+ */
+export const defineProductQuestionFactory: DefineTypeFactoryInterface<
+  OptionalProductQuestion,
+  {}
+> = defineTypeFactory;
+
+/**
+ * Represents a connection to a list of product questions.
+ *
+ * Added in Saleor 3.24.
+ */
+export type OptionalProductQuestionCountableConnection = {
+  __typename?: 'ProductQuestionCountableConnection';
+  edges?: OptionalProductQuestionCountableEdge[] | undefined;
+  /** Pagination data for this connection. */
+  pageInfo?: OptionalPageInfo | undefined;
+  /** A total count of items in the collection. */
+  totalCount?: ProductQuestionCountableConnection['totalCount'] | undefined;
+};
+
+/**
+ * Define factory for {@link ProductQuestionCountableConnection} model.
+ *
+ * @param options
+ * @returns factory {@link ProductQuestionCountableConnectionFactoryInterface}
+ */
+export const defineProductQuestionCountableConnectionFactory: DefineTypeFactoryInterface<
+  OptionalProductQuestionCountableConnection,
+  {}
+> = defineTypeFactory;
+
+export type OptionalProductQuestionCountableEdge = {
+  __typename?: 'ProductQuestionCountableEdge';
+  /** A cursor for use in pagination. */
+  cursor?: ProductQuestionCountableEdge['cursor'] | undefined;
+  /** The item at the end of the edge. */
+  node?: OptionalProductQuestion | undefined;
+};
+
+/**
+ * Define factory for {@link ProductQuestionCountableEdge} model.
+ *
+ * @param options
+ * @returns factory {@link ProductQuestionCountableEdgeFactoryInterface}
+ */
+export const defineProductQuestionCountableEdgeFactory: DefineTypeFactoryInterface<
+  OptionalProductQuestionCountableEdge,
+  {}
+> = defineTypeFactory;
+
+/**
  * Reorder product attribute values.
  *
  * Requires one of the following permissions: MANAGE_PRODUCTS.
@@ -30690,6 +30789,14 @@ export type OptionalQuery = {
   shippingZones?: Maybe<OptionalShippingZoneCountableConnection> | undefined;
   /** Return information about the shop. */
   shop?: OptionalShop | undefined;
+  /**
+ * List of questions asked about any product, newest first. Available only to staff with the manage products permission.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: MANAGE_PRODUCTS.
+ */
+  staffProductQuestions?: Maybe<OptionalProductQuestionCountableConnection> | undefined;
   /**
  * List of the shop's staff users.
  *

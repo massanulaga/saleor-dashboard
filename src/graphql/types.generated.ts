@@ -7430,6 +7430,12 @@ export enum ProductOrderField {
   TYPE = 'TYPE'
 }
 
+export enum ProductQuestionStatus {
+  HIDDEN = 'HIDDEN',
+  PUBLISHED = 'PUBLISHED',
+  WAITING = 'WAITING'
+}
+
 export type ProductStockFilterInput = {
   quantity?: InputMaybe<IntRangeInput>;
   warehouseIds?: InputMaybe<Array<Scalars['ID']['input']>>;
@@ -14347,6 +14353,17 @@ export type ProductVariantGeneratorExistingVariantsQueryVariables = Exact<{
 
 
 export type ProductVariantGeneratorExistingVariantsQuery = { __typename: 'Query', product: { __typename: 'Product', id: string, productVariants: { __typename: 'ProductVariantCountableConnection', pageInfo: { __typename: 'PageInfo', hasNextPage: boolean, endCursor: string | null }, edges: Array<{ __typename: 'ProductVariantCountableEdge', node: { __typename: 'ProductVariant', id: string, sku: string | null, attributes: Array<{ __typename: 'SelectedAttribute', attribute: { __typename: 'Attribute', id: string }, values: Array<{ __typename: 'AttributeValue', id: string, slug: string | null }> }> } }> } | null } | null };
+
+export type StaffProductQuestionsQueryVariables = Exact<{
+  status?: InputMaybe<ProductQuestionStatus>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+}>;
+
+
+export type StaffProductQuestionsQuery = { __typename: 'Query', staffProductQuestions: { __typename: 'ProductQuestionCountableConnection', edges: Array<{ __typename: 'ProductQuestionCountableEdge', node: { __typename: 'ProductQuestion', id: string, createdAt: any, product: { __typename: 'Product', id: string, name: string } | null } }>, pageInfo: { __typename: 'PageInfo', hasNextPage: boolean, hasPreviousPage: boolean, startCursor: string | null, endCursor: string | null } } | null };
 
 export type RefundSettingsUpdateMutationVariables = Exact<{
   refundSettingsInput: RefundSettingsUpdateInput;

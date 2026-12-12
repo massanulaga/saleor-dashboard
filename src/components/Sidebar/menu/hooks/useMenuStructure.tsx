@@ -43,6 +43,7 @@ import { injectNavigationPins } from "@dashboard/navigationPins/injectNavigation
 import { orderDraftListUrl, orderListUrl } from "@dashboard/orders/urls";
 import { productListUrl } from "@dashboard/products/urls";
 import { productTypeListUrl } from "@dashboard/productTypes/urls";
+import { questionListUrl } from "@dashboard/questions/urls";
 import { Ripple } from "@dashboard/ripples/components/Ripple";
 import { SearchShortcut } from "@dashboard/search/SearchShortcut";
 import { searchPermissions } from "@dashboard/search/useCanSearch";
@@ -172,6 +173,13 @@ export function useMenuStructure() {
           label: intl.formatMessage(sectionNames.products),
           id: "products",
           url: productListUrl(),
+          permissions: [PermissionEnum.MANAGE_PRODUCTS],
+          type: "item",
+        },
+        {
+          label: intl.formatMessage(sectionNames.questions),
+          id: "questions",
+          url: questionListUrl(),
           permissions: [PermissionEnum.MANAGE_PRODUCTS],
           type: "item",
         },
