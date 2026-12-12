@@ -8,7 +8,11 @@ import {
   TableRow,
 } from "@dashboard/components/Table/Table";
 import { TablePagination } from "@dashboard/components/TablePagination/TablePagination";
-import { useStaffProductQuestionsQuery } from "@dashboard/graphql";
+import {
+  ProductQuestionStatus,
+  useStaffProductQuestionCountsQuery,
+  useStaffProductQuestionsQuery,
+} from "@dashboard/graphql";
 import useNavigator from "@dashboard/hooks/useNavigator";
 import { commonMessages } from "@dashboard/intl";
 import { Box, Text } from "@saleor/macaw-ui-next";
@@ -43,6 +47,11 @@ const messages = defineMessages({
     defaultMessage: "All",
     description: "questions tab with every question",
   },
+  columnQuestion: {
+    id: "QLjSHM",
+    defaultMessage: "Question",
+    description: "questions list question text column header",
+  },
   columnProduct: {
     id: "krBjao",
     defaultMessage: "Product",
@@ -53,10 +62,30 @@ const messages = defineMessages({
     defaultMessage: "Asked",
     description: "questions list ask time column header",
   },
-  empty: {
-    id: "WXQ1E8",
-    defaultMessage: "No questions in this tab",
-    description: "questions list empty state",
+  columnStatus: {
+    id: "D+Motf",
+    defaultMessage: "Status",
+    description: "questions list status column header",
+  },
+  emptyAll: {
+    id: "/Pe/yJ",
+    defaultMessage: "No questions.",
+    description: "questions list empty state for all tab",
+  },
+  emptyWaiting: {
+    id: "y7C64D",
+    defaultMessage: "No waiting questions.",
+    description: "questions list empty state for waiting tab",
+  },
+  emptyPublished: {
+    id: "y5K9Xh",
+    defaultMessage: "No published questions.",
+    description: "questions list empty state for published tab",
+  },
+  emptyHidden: {
+    id: "wPG6Wr",
+    defaultMessage: "No hidden questions.",
+    description: "questions list empty state for hidden tab",
   },
 });
 
@@ -65,6 +94,19 @@ const tabLabels = {
   [QuestionListUrlTab.published]: messages.tabPublished,
   [QuestionListUrlTab.hidden]: messages.tabHidden,
   [QuestionListUrlTab.all]: messages.tabAll,
+};
+
+const emptyLabels = {
+  [QuestionListUrlTab.waiting]: messages.emptyWaiting,
+  [QuestionListUrlTab.published]: messages.emptyPublished,
+  [QuestionListUrlTab.hidden]: messages.emptyHidden,
+  [QuestionListUrlTab.all]: messages.emptyAll,
+};
+
+const statusLabels = {
+  [ProductQuestionStatus.WAITING]: messages.tabWaiting,
+  [ProductQuestionStatus.PUBLISHED]: messages.tabPublished,
+  [ProductQuestionStatus.HIDDEN]: messages.tabHidden,
 };
 
 const QuestionTab = Tab<QuestionListUrlTab>(QuestionListUrlTab.waiting);
@@ -82,6 +124,16 @@ export const QuestionList = ({ params }: QuestionListProps) => {
     variables: getQuestionListVariables(params),
     fetchPolicy: "cache-and-network",
   });
+  const { data: countData } = useStaffProductQuestionCountsQuery({
+    fetchPolicy: "cache-and-network",
+  });
+
+  const counts: Record<QuestionListUrlTab, number | undefined> = {
+    [QuestionListUrlTab.waiting]: countData?.waiting?.totalCount,
+    [QuestionListUrlTab.published]: countData?.published?.totalCount,
+    [QuestionListUrlTab.hidden]: countData?.hidden?.totalCount,
+    [QuestionListUrlTab.all]: countData?.all?.totalCount,
+  };
 
   const connection = data?.staffProductQuestions;
   const edges = connection?.edges ?? [];
@@ -104,28 +156,33 @@ export const QuestionList = ({ params }: QuestionListProps) => {
             changeTab={() => navigate(questionListUrl({ tab }))}
           >
             {intl.formatMessage(tabLabels[tab])}
+            {counts[tab] !== undefined && ` (${counts[tab]})`}
           </QuestionTab>
         ))}
       </TabContainer>
       <Table>
         <TableHead>
           <TableRow>
+            <TableCell>{intl.formatMessage(messages.columnQuestion)}</TableCell>
             <TableCell>{intl.formatMessage(messages.columnProduct)}</TableCell>
             <TableCell>{intl.formatMessage(messages.columnAsked)}</TableCell>
+            <TableCell>{intl.formatMessage(messages.columnStatus)}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {edges.map(({ node }) => (
             <TableRow key={node.id}>
+              <TableCell>{node.text}</TableCell>
               <TableCell>{node.product.name}</TableCell>
               <TableCell>
                 {intl.formatDate(node.createdAt, { dateStyle: "medium", timeStyle: "short" })}
               </TableCell>
+              <TableCell>{intl.formatMessage(statusLabels[node.status])}</TableCell>
             </TableRow>
           ))}
           {!loading && edges.length === 0 && (
             <TableRow>
-              <TableCell colSpan={2}>{intl.formatMessage(messages.empty)}</TableCell>
+              <TableCell colSpan={4}>{intl.formatMessage(emptyLabels[activeTab])}</TableCell>
             </TableRow>
           )}
         </TableBody>

@@ -18,6 +18,8 @@ export const staffProductQuestions = gql`
       edges {
         node {
           id
+          text
+          status
           createdAt
           product {
             id
@@ -31,6 +33,23 @@ export const staffProductQuestions = gql`
         startCursor
         endCursor
       }
+    }
+  }
+`;
+
+export const staffProductQuestionCounts = gql`
+  query StaffProductQuestionCounts {
+    waiting: staffProductQuestions(status: WAITING, first: 1) {
+      totalCount
+    }
+    published: staffProductQuestions(status: PUBLISHED, first: 1) {
+      totalCount
+    }
+    hidden: staffProductQuestions(status: HIDDEN, first: 1) {
+      totalCount
+    }
+    all: staffProductQuestions(first: 1) {
+      totalCount
     }
   }
 `;

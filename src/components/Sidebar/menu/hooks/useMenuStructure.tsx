@@ -51,7 +51,7 @@ import { menuListUrl } from "@dashboard/structures/urls";
 import { languageListUrl } from "@dashboard/translations/urls";
 import { Box, Text } from "@saleor/macaw-ui-next";
 import isEmpty from "lodash/isEmpty";
-import { Search, Star } from "lucide-react";
+import { MessageCircle, Search, Star } from "lucide-react";
 import { useIntl } from "react-intl";
 
 import { SidebarIconSlot } from "../../SidebarIconSlot";
@@ -177,13 +177,6 @@ export function useMenuStructure() {
           type: "item",
         },
         {
-          label: intl.formatMessage(sectionNames.questions),
-          id: "questions",
-          url: questionListUrl(),
-          permissions: [PermissionEnum.MANAGE_PRODUCTS],
-          type: "item",
-        },
-        {
           label: intl.formatMessage(sectionNames.categories),
           id: "categories",
           url: categoryListUrl(),
@@ -247,6 +240,14 @@ export function useMenuStructure() {
       id: "orders",
       url: orderListUrl(),
       type: "itemGroup",
+    },
+    {
+      icon: renderIcon(<MessageCircle {...navigationLucideIconProps} />),
+      label: intl.formatMessage(sectionNames.questions),
+      permissions: [PermissionEnum.MANAGE_PRODUCTS],
+      id: "questions",
+      url: questionListUrl(),
+      type: "item",
     },
     {
       children: [

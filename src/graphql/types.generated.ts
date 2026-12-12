@@ -14363,7 +14363,12 @@ export type StaffProductQuestionsQueryVariables = Exact<{
 }>;
 
 
-export type StaffProductQuestionsQuery = { __typename: 'Query', staffProductQuestions: { __typename: 'ProductQuestionCountableConnection', edges: Array<{ __typename: 'ProductQuestionCountableEdge', node: { __typename: 'ProductQuestion', id: string, createdAt: any, product: { __typename: 'Product', id: string, name: string } | null } }>, pageInfo: { __typename: 'PageInfo', hasNextPage: boolean, hasPreviousPage: boolean, startCursor: string | null, endCursor: string | null } } | null };
+export type StaffProductQuestionsQuery = { __typename: 'Query', staffProductQuestions: { __typename: 'ProductQuestionCountableConnection', edges: Array<{ __typename: 'ProductQuestionCountableEdge', node: { __typename: 'ProductQuestion', id: string, text: string, status: ProductQuestionStatus, createdAt: any, product: { __typename: 'Product', id: string, name: string } | null } }>, pageInfo: { __typename: 'PageInfo', hasNextPage: boolean, hasPreviousPage: boolean, startCursor: string | null, endCursor: string | null } } | null };
+
+export type StaffProductQuestionCountsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type StaffProductQuestionCountsQuery = { __typename: 'Query', waiting: { __typename: 'ProductQuestionCountableConnection', totalCount: number | null } | null, published: { __typename: 'ProductQuestionCountableConnection', totalCount: number | null } | null, hidden: { __typename: 'ProductQuestionCountableConnection', totalCount: number | null } | null, all: { __typename: 'ProductQuestionCountableConnection', totalCount: number | null } | null };
 
 export type RefundSettingsUpdateMutationVariables = Exact<{
   refundSettingsInput: RefundSettingsUpdateInput;
