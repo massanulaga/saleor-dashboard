@@ -1,7 +1,22 @@
 import { ProductQuestionStatus } from "@dashboard/graphql";
 
 import { QuestionListUrlTab } from "../../urls";
-import { getActiveQuestionTab, getQuestionListVariables, QUESTIONS_PAGE_SIZE } from "./variables";
+import {
+  getActiveQuestionTab,
+  getQuestionListVariables,
+  getQuestionProductName,
+  QUESTIONS_PAGE_SIZE,
+} from "./variables";
+
+describe("getQuestionProductName", () => {
+  it("returns the product name when the product exists", () => {
+    expect(getQuestionProductName({ name: "Polo shirt" })).toBe("Polo shirt");
+  });
+
+  it("returns an empty name when the question has no product", () => {
+    expect(getQuestionProductName(null)).toBe("");
+  });
+});
 
 describe("getActiveQuestionTab", () => {
   it("selects the tab named in the URL", () => {

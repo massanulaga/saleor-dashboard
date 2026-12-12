@@ -19,7 +19,11 @@ import { Box, Text } from "@saleor/macaw-ui-next";
 import { defineMessages, useIntl } from "react-intl";
 
 import { questionListUrl, type QuestionListUrlQueryParams, QuestionListUrlTab } from "../../urls";
-import { getActiveQuestionTab, getQuestionListVariables } from "./variables";
+import {
+  getActiveQuestionTab,
+  getQuestionListVariables,
+  getQuestionProductName,
+} from "./variables";
 
 const messages = defineMessages({
   title: {
@@ -173,7 +177,7 @@ export const QuestionList = ({ params }: QuestionListProps) => {
           {edges.map(({ node }) => (
             <TableRow key={node.id}>
               <TableCell>{node.text}</TableCell>
-              <TableCell>{node.product.name}</TableCell>
+              <TableCell>{getQuestionProductName(node.product)}</TableCell>
               <TableCell>
                 {intl.formatDate(node.createdAt, { dateStyle: "medium", timeStyle: "short" })}
               </TableCell>
