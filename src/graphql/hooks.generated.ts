@@ -3837,6 +3837,8 @@ export const ShopFragmentDoc = gql`
   preserveAllAddressFields
   passwordLoginMode
   allowStorefrontTraffic
+  announcementBarEnabled
+  announcementBarMessage
 }
     ${AddressFragmentDoc}`;
 export const StaffMemberDetailsFragmentDoc = gql`
@@ -4317,6 +4319,45 @@ export const PinnedModelTypeFragmentDoc = gql`
   }
 }
     `;
+export const AnnouncementSettingsUpdateDocument = gql`
+    mutation AnnouncementSettingsUpdate($shopSettingsInput: ShopSettingsInput!) {
+  shopSettingsUpdate(input: $shopSettingsInput) {
+    errors {
+      ...ShopError
+    }
+    shop {
+      ...Shop
+    }
+  }
+}
+    ${ShopErrorFragmentDoc}
+${ShopFragmentDoc}`;
+export type AnnouncementSettingsUpdateMutationFn = Apollo.MutationFunction<Types.AnnouncementSettingsUpdateMutation, Types.AnnouncementSettingsUpdateMutationVariables>;
+
+/**
+ * __useAnnouncementSettingsUpdateMutation__
+ *
+ * To run a mutation, you first call `useAnnouncementSettingsUpdateMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useAnnouncementSettingsUpdateMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [announcementSettingsUpdateMutation, { data, loading, error }] = useAnnouncementSettingsUpdateMutation({
+ *   variables: {
+ *      shopSettingsInput: // value for 'shopSettingsInput'
+ *   },
+ * });
+ */
+export function useAnnouncementSettingsUpdateMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<Types.AnnouncementSettingsUpdateMutation, Types.AnnouncementSettingsUpdateMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useMutation<Types.AnnouncementSettingsUpdateMutation, Types.AnnouncementSettingsUpdateMutationVariables>(AnnouncementSettingsUpdateDocument, options);
+      }
+export type AnnouncementSettingsUpdateMutationHookResult = ReturnType<typeof useAnnouncementSettingsUpdateMutation>;
+export type AnnouncementSettingsUpdateMutationResult = Apollo.MutationResult<Types.AnnouncementSettingsUpdateMutation>;
+export type AnnouncementSettingsUpdateMutationOptions = Apollo.BaseMutationOptions<Types.AnnouncementSettingsUpdateMutation, Types.AnnouncementSettingsUpdateMutationVariables>;
 export const AnnouncementsDocument = gql`
     query Announcements {
   shop {
