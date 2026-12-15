@@ -1,3 +1,5 @@
+import { messages as announcementMessages } from "@dashboard/announcement/messages";
+import { announcementSettingsPath } from "@dashboard/announcement/urls";
 import { PermissionEnum } from "@dashboard/graphql";
 import { sectionNames } from "@dashboard/intl";
 import { messages as storeMessages } from "@dashboard/siteSettings/components/SiteSettingsPage/messages";
@@ -86,6 +88,11 @@ const keywords = defineMessages({
     defaultMessage: "api access",
     description: "settings search alias",
   },
+  announcementBar: {
+    id: "N0YX5H",
+    defaultMessage: "announcement bar",
+    description: "settings search alias",
+  },
 });
 
 const hubBreadcrumb = [sectionNames.siteSettings];
@@ -98,6 +105,17 @@ export const storeCatalogEntries: SettingsCatalogEntry[] = [
     description: labels.hubDescription,
     breadcrumbs: hubBreadcrumb,
     href: siteSettingsPath,
+    permissions: [PermissionEnum.MANAGE_SETTINGS],
+  },
+  {
+    id: "store.announcement",
+    kind: "setting",
+    title: announcementMessages.title,
+    description: announcementMessages.description,
+    keywords: [keywords.announcementBar],
+    breadcrumbs: [sectionNames.configuration],
+    href: settingsHref(announcementSettingsPath, settingsHashes.announcementBar),
+    hash: settingsHashes.announcementBar,
     permissions: [PermissionEnum.MANAGE_SETTINGS],
   },
   {

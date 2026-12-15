@@ -36,6 +36,9 @@ export const settingsHashes = {
   storeStockAvailability: "stock-availability",
   storeAddressValidation: "address-validation",
 
+  // Announcement
+  announcementBar: "announcement-bar",
+
   // Notifications
   notificationsStaff: "staff-emails",
   notificationsCustomer: "customer-emails",

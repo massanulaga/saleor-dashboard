@@ -61,5 +61,7 @@ export const shopFragment = gql`
     preserveAllAddressFields
     passwordLoginMode
     allowStorefrontTraffic
+    announcementBarEnabled
+    announcementBarMessage
   }
 `;

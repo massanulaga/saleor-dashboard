@@ -34,7 +34,7 @@ describe("createConfigurationMenu", () => {
     expect(allUrls.some(url => url?.includes("orders/settings"))).toBe(true);
   });
 
-  it("places site settings, gift cards, and notifications under Store", () => {
+  it("places site settings, gift cards, notifications, and announcement under Store", () => {
     // Arrange / Act
     const store = createConfigurationMenu(intl).find(section => section.label === "Store");
     const testIds = store?.menuItems.map(item => item.testId);
@@ -44,6 +44,7 @@ describe("createConfigurationMenu", () => {
       "configuration-menu-site-settings",
       "configuration-menu-gift-cards",
       "configuration-menu-notifications",
+      "configuration-menu-announcement",
     ]);
   });
 
