@@ -48,8 +48,8 @@ export const messages = defineMessages({
     description: "announcement settings preview when the bar is hidden",
   },
   updated: {
-    id: "827czZ",
-    defaultMessage: "Announcement updated",
+    id: "yl6xqd",
+    defaultMessage: "Store settings updated",
     description: "success notification after saving the announcement",
   },
 });
