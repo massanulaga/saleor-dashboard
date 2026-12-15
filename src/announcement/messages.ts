@@ -7,23 +7,24 @@ export const messages = defineMessages({
     description: "announcement settings page title",
   },
   description: {
-    id: "atFh9Q",
-    defaultMessage: "Show a message bar at the top of every storefront page.",
+    id: "I0y3vu",
+    defaultMessage: "Shop-wide message shown at the top of every storefront page",
     description: "announcement settings page description",
   },
   sectionTitle: {
-    id: "Q3urfm",
-    defaultMessage: "Announcement bar",
+    id: "7I+zCF",
+    defaultMessage: "Storefront announcement",
     description: "announcement settings section title",
   },
   sectionDescription: {
-    id: "g9sCOy",
-    defaultMessage: "Shoppers can dismiss the bar. Changing the message shows it again.",
+    id: "jFctzR",
+    defaultMessage:
+      "Shows a slim bar at the top of every storefront page. Shoppers can dismiss it, and it returns when the message changes.",
     description: "announcement settings section description",
   },
   showLabel: {
-    id: "DjFnzn",
-    defaultMessage: "Show announcement",
+    id: "NBK1Vd",
+    defaultMessage: "Show announcement on the storefront",
     description: "announcement settings show switch label",
   },
   messageLabel: {
@@ -42,8 +43,8 @@ export const messages = defineMessages({
     description: "announcement settings preview label",
   },
   previewEmpty: {
-    id: "ZyHAs/",
-    defaultMessage: "Nothing is shown to shoppers",
+    id: "LJkRVW",
+    defaultMessage: "Bar hidden on the storefront.",
     description: "announcement settings preview when the bar is hidden",
   },
   updated: {
