@@ -11,7 +11,7 @@ import { settingsHashes } from "@dashboard/configuration/settingsCatalog/hashes"
 import { configurationMenuUrl } from "@dashboard/configuration/urls";
 import { type SubmitPromise } from "@dashboard/hooks/useForm";
 import useNavigator from "@dashboard/hooks/useNavigator";
-import { Box, Input, Text } from "@saleor/macaw-ui-next";
+import { Box, Text, Textarea } from "@saleor/macaw-ui-next";
 import { useIntl } from "react-intl";
 
 import { messages } from "../messages";
@@ -69,10 +69,11 @@ export const AnnouncementPage = ({
                     data-test-id="announcement-enabled-checkbox"
                   />
                   <Box padding={6} display="flex" flexDirection="column" gap={5}>
-                    <Input
+                    <Textarea
                       data-test-id="announcement-message-input"
                       name="message"
                       label={intl.formatMessage(messages.messageLabel)}
+                      rows={2}
                       value={data.message}
                       disabled={disabled}
                       error={tooLong}
