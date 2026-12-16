@@ -76,6 +76,9 @@ describe("SettingsToggleRow", () => {
       "data-test-id": "legacy-switch",
     });
 
+    // Assert
+    expect(screen.getByTestId("legacy-switch")).toHaveAttribute("aria-pressed", "false");
+
     // Act
     await userEvent.click(screen.getByTestId("legacy-switch"));
 
