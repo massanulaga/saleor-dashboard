@@ -1,7 +1,7 @@
 import { SavebarRefProvider } from "@dashboard/components/Savebar/SavebarRefContext";
 import { ThemeProvider } from "@saleor/macaw-ui-next";
 import { ApolloMockedProvider } from "@test/ApolloMockedProvider";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
 import { IntlProvider } from "react-intl";
@@ -39,8 +39,7 @@ const renderPage = (initial: { enabled: boolean; message: string }) =>
     { wrapper: Wrapper },
   );
 
-const enabledToggle = () =>
-  within(screen.getByTestId("announcement-enabled-checkbox")).getByRole("checkbox");
+const enabledToggle = () => screen.getByTestId("announcement-enabled-switch");
 
 const messageInput = () => screen.getByTestId("announcement-message-input");
 
@@ -73,7 +72,7 @@ describe("AnnouncementPage", () => {
     await user.click(enabledToggle());
 
     // Assert
-    expect(enabledToggle()).toBeChecked();
+    expect(enabledToggle()).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByTestId("announcement-preview")).toHaveTextContent("Free shipping this week");
   });
 

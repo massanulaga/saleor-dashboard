@@ -62,11 +62,12 @@ export const AnnouncementPage = ({
                     name="enabled"
                     title={intl.formatMessage(messages.showLabel)}
                     checked={data.enabled}
+                    control="switch"
                     disabled={disabled}
                     onCheckedChange={isEnabled =>
                       change({ target: { name: "enabled", value: isEnabled } })
                     }
-                    data-test-id="announcement-enabled-checkbox"
+                    data-test-id="announcement-enabled-switch"
                   />
                   <Box padding={6} display="flex" flexDirection="column" gap={5}>
                     <Textarea
