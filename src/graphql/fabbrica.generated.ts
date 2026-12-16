@@ -33132,6 +33132,18 @@ export type OptionalShop = {
  */
   allowStorefrontTraffic?: Shop['allowStorefrontTraffic'] | undefined;
   /**
+ * Determines whether the shop announcement bar is shown on the storefront. The bar is shown only when this is enabled and the message is not empty.
+ *
+ * Added in Saleor 3.24.
+ */
+  announcementBarEnabled?: Shop['announcementBarEnabled'] | undefined;
+  /**
+ * Text of the shop announcement bar. Empty when no message is set.
+ *
+ * Added in Saleor 3.24.
+ */
+  announcementBarMessage?: Shop['announcementBarMessage'] | undefined;
+  /**
  * List of announcements for this shop.
  *
  * Requires one of the following permissions: AUTHENTICATED_STAFF_USER.
@@ -33443,6 +33455,18 @@ export type OptionalShopSettingsInput = {
  * Added in Saleor 3.23.
  */
   allowStorefrontTraffic?: ShopSettingsInput['allowStorefrontTraffic'] | undefined;
+  /**
+ * Determines whether the shop announcement bar is shown on the storefront. The bar is shown only when this is enabled and the message is not empty.
+ *
+ * Added in Saleor 3.24.
+ */
+  announcementBarEnabled?: ShopSettingsInput['announcementBarEnabled'] | undefined;
+  /**
+ * Text of the shop announcement bar, up to 255 characters. Set to an empty string to show no message.
+ *
+ * Added in Saleor 3.24.
+ */
+  announcementBarMessage?: ShopSettingsInput['announcementBarMessage'] | undefined;
   /** Charge taxes on shipping. */
   chargeTaxesOnShipping?: ShopSettingsInput['chargeTaxesOnShipping'] | undefined;
   /** URL of a view where customers can set their password. */

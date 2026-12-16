@@ -64,4 +64,25 @@ describe("SettingsToggleRow", () => {
     // Assert
     expect(onCheckedChange).not.toHaveBeenCalled();
   });
+
+  it("renders a switch that reports its pressed state", async () => {
+    // Arrange
+    const onCheckedChange = jest.fn();
+
+    renderRow({
+      control: "switch",
+      checked: false,
+      onCheckedChange,
+      "data-test-id": "legacy-switch",
+    });
+
+    // Assert
+    expect(screen.getByTestId("legacy-switch")).toHaveAttribute("aria-pressed", "false");
+
+    // Act
+    await userEvent.click(screen.getByTestId("legacy-switch"));
+
+    // Assert
+    expect(onCheckedChange).toHaveBeenCalledWith(true);
+  });
 });

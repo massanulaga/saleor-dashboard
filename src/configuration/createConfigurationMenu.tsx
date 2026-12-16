@@ -1,4 +1,6 @@
 // @ts-strict-ignore
+import { messages as announcementMessages } from "@dashboard/announcement/messages";
+import { announcementSettingsUrl } from "@dashboard/announcement/urls";
 import { attributeListUrlWithAttributeTypePreset } from "@dashboard/attributes/urls";
 import { channelsListUrl } from "@dashboard/channels/urls";
 import { rippleCustomerTypes } from "@dashboard/customerTypes/ripples/customerTypes";
@@ -23,6 +25,7 @@ import {
   Bell,
   Gift,
   Globe,
+  Megaphone,
   Package,
   Receipt,
   Settings,
@@ -48,6 +51,7 @@ const ConfigurationChannelsIcon = createConfigurationLucideIcon(Globe);
 const ConfigurationStoreIcon = createConfigurationLucideIcon(Settings);
 const ConfigurationGiftCardsIcon = createConfigurationLucideIcon(Gift);
 const ConfigurationNotificationsIcon = createConfigurationLucideIcon(Bell);
+const ConfigurationAnnouncementIcon = createConfigurationLucideIcon(Megaphone);
 const ConfigurationCustomerTypesIcon = createConfigurationLucideIcon(UserRound);
 
 /**
@@ -99,6 +103,14 @@ export function createConfigurationMenu(intl: IntlShape): MenuSection[] {
           title: intl.formatMessage(sectionNames.notifications),
           url: notificationsSettingsUrl(),
           testId: "configuration-menu-notifications",
+        },
+        {
+          description: intl.formatMessage(announcementMessages.description),
+          icon: <ConfigurationAnnouncementIcon />,
+          permissions: [PermissionEnum.MANAGE_SETTINGS],
+          title: intl.formatMessage(announcementMessages.title),
+          url: announcementSettingsUrl(),
+          testId: "configuration-menu-announcement",
         },
       ],
     },
