@@ -1747,6 +1747,44 @@ type Query {
   ): User @doc(category: "Users")
   _entities(representations: [_Any!]!): [_Entity]
   _service: _Service
+
+  """
+  List of questions asked about a product. Shoppers see only published questions; staff with the manage products permission see every status.
+  
+  Added in Saleor 3.24.
+  """
+  productQuestions(
+    """ID of the product the questions belong to."""
+    productId: ID!
+  ): [ProductQuestion!] @doc(category: "Products")
+
+  """
+  List of questions asked about any product, newest first. Available only to staff with the manage products permission.
+  
+  Added in Saleor 3.24.
+  
+  Requires one of the following permissions: MANAGE_PRODUCTS.
+  """
+  staffProductQuestions(
+    """Only questions with this status. Omit to list every status."""
+    status: ProductQuestionStatus
+
+    """Return the elements in the list that come before the specified cursor."""
+    before: String
+
+    """Return the elements in the list that come after the specified cursor."""
+    after: String
+
+    """
+    Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+    """
+    first: Int
+
+    """
+    Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.
+    """
+    last: Int
+  ): ProductQuestionCountableConnection @doc(category: "Products")
 }
 
 """Webhook."""
@@ -19371,6 +19409,72 @@ type Mutation {
   ): ProductMediaDelete @doc(category: "Products")
 
   """
+  Asks a question about a product as the authenticated shopper. A shopper can have at most 5 questions waiting for an answer at once; the next one is rejected.
+  
+  Added in Saleor 3.24. 
+  
+  Requires one of the following permissions: AUTHENTICATED_USER.
+  """
+  questionAsk(
+    """ID of the product the question is about."""
+    productId: ID!
+
+    """The question text, 1 to 500 characters."""
+    text: String!
+  ): QuestionAsk @doc(category: "Products")
+
+  """
+  Sets the answer to a question. The answer is not shown to shoppers until the question is published.
+  
+  Added in Saleor 3.24. 
+  
+  Requires one of the following permissions: MANAGE_PRODUCTS.
+  """
+  questionAnswer(
+    """The answer text. Must not be empty."""
+    answer: String!
+
+    """ID of the question to answer."""
+    questionId: ID!
+  ): QuestionAnswer @doc(category: "Products")
+
+  """
+  Publishes an answered question so shoppers can see it. Only a waiting question with a non-empty answer can be published.
+  
+  Added in Saleor 3.24. 
+  
+  Requires one of the following permissions: MANAGE_PRODUCTS.
+  """
+  questionPublish(
+    """ID of the question to publish."""
+    questionId: ID!
+  ): QuestionPublish @doc(category: "Products")
+
+  """
+  Hides a waiting or published question from shoppers. A hidden question can be restored with questionUnhide.
+  
+  Added in Saleor 3.24. 
+  
+  Requires one of the following permissions: MANAGE_PRODUCTS.
+  """
+  questionHide(
+    """ID of the question to hide."""
+    questionId: ID!
+  ): QuestionHide @doc(category: "Products")
+
+  """
+  Restores a hidden question. It becomes published when it has an answer and waiting when it has none.
+  
+  Added in Saleor 3.24. 
+  
+  Requires one of the following permissions: MANAGE_PRODUCTS.
+  """
+  questionUnhide(
+    """ID of the question to unhide."""
+    questionId: ID!
+  ): QuestionUnhide @doc(category: "Products")
+
+  """
   Deletes product media. 
   
   Requires one of the following permissions: MANAGE_PRODUCTS.
@@ -26514,6 +26618,76 @@ Requires one of the following permissions: MANAGE_PRODUCTS.
 type ProductMediaDelete @doc(category: "Products") {
   product: Product
   media: ProductMedia
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+
+"""
+Asks a question about a product as the authenticated shopper. A shopper can have at most 5 questions waiting for an answer at once; the next one is rejected.
+
+Added in Saleor 3.24. 
+
+Requires one of the following permissions: AUTHENTICATED_USER.
+"""
+type QuestionAsk @doc(category: "Products") {
+  """The question that was submitted."""
+  question: ProductQuestion
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+
+"""
+Sets the answer to a question. The answer is not shown to shoppers until the question is published.
+
+Added in Saleor 3.24. 
+
+Requires one of the following permissions: MANAGE_PRODUCTS.
+"""
+type QuestionAnswer @doc(category: "Products") {
+  """The question with its answer."""
+  question: ProductQuestion
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+
+"""
+Publishes an answered question so shoppers can see it. Only a waiting question with a non-empty answer can be published.
+
+Added in Saleor 3.24. 
+
+Requires one of the following permissions: MANAGE_PRODUCTS.
+"""
+type QuestionPublish @doc(category: "Products") {
+  """The published question."""
+  question: ProductQuestion
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+
+"""
+Hides a waiting or published question from shoppers. A hidden question can be restored with questionUnhide.
+
+Added in Saleor 3.24. 
+
+Requires one of the following permissions: MANAGE_PRODUCTS.
+"""
+type QuestionHide @doc(category: "Products") {
+  """The hidden question."""
+  question: ProductQuestion
+  productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
+  errors: [ProductError!]!
+}
+
+"""
+Restores a hidden question. It becomes published when it has an answer and waiting when it has none.
+
+Added in Saleor 3.24. 
+
+Requires one of the following permissions: MANAGE_PRODUCTS.
+"""
+type QuestionUnhide @doc(category: "Products") {
+  """The restored question."""
+  question: ProductQuestion
   productErrors: [ProductError!]! @deprecated(reason: "Use `errors` field instead.")
   errors: [ProductError!]!
 }
@@ -40423,4 +40597,79 @@ union _Entity = App | PageType | Address | User | Group | ProductVariant | Produ
 """_Service manifest as defined by Federation spec."""
 type _Service {
   sdl: String
+}
+
+"""
+A question a shopper asked about a product, with the staff answer once given.
+
+Added in Saleor 3.24.
+"""
+type ProductQuestion @doc(category: "Products") {
+  """The ID of the question."""
+  id: ID!
+
+  """The question text."""
+  text: String!
+
+  """The answer text. Empty until a staff member answers."""
+  answer: String!
+
+  """The moderation status of the question."""
+  status: ProductQuestionStatus!
+
+  """
+  The first name of the shopper who asked the question. Null when the shopper has no first name.
+  
+  Added in Saleor 3.24.
+  """
+  askerFirstName: String
+
+  """
+  The shopper who asked the question. Visible only to staff with the manage products permission.
+  
+  Added in Saleor 3.24.
+  
+  Requires one of the following permissions: MANAGE_PRODUCTS.
+  """
+  asker: User
+
+  """When the question was submitted."""
+  createdAt: DateTime!
+
+  """
+  The product the question was asked about. Visible only to staff with the manage products permission.
+  
+  Added in Saleor 3.24.
+  
+  Requires one of the following permissions: MANAGE_PRODUCTS.
+  """
+  product: Product
+}
+
+enum ProductQuestionStatus {
+  WAITING
+  PUBLISHED
+  HIDDEN
+}
+
+"""
+Represents a connection to a list of product questions.
+
+Added in Saleor 3.24.
+"""
+type ProductQuestionCountableConnection @doc(category: "Products") {
+  """Pagination data for this connection."""
+  pageInfo: PageInfo!
+  edges: [ProductQuestionCountableEdge!]!
+
+  """A total count of items in the collection."""
+  totalCount: Int
+}
+
+type ProductQuestionCountableEdge @doc(category: "Products") {
+  """The item at the end of the edge."""
+  node: ProductQuestion!
+
+  """A cursor for use in pagination."""
+  cursor: String!
 }

@@ -61,6 +61,7 @@ import { GraphqlIcon } from "@dashboard/icons/GraphqlIcon";
 import { maybe } from "@dashboard/misc";
 import { ProductExternalMediaDialog } from "@dashboard/products/components/ProductExternalMediaDialog/ProductExternalMediaDialog";
 import { ProductOrganization } from "@dashboard/products/components/ProductOrganization/ProductOrganization";
+import { ProductQuestionsCard } from "@dashboard/products/components/ProductQuestionsCard/ProductQuestionsCard";
 import { mapByChannel } from "@dashboard/products/components/ProductUpdatePage/utils";
 import { defaultGraphiQLQuery } from "@dashboard/products/queries";
 import { rippleProductMetadata } from "@dashboard/products/ripples/productMetadata";
@@ -841,6 +842,7 @@ const ProductUpdatePage = ({
                   productId={product?.id}
                   variantsCatalogError={Boolean(doctorVariantsError)}
                 />
+                {product?.id && <ProductQuestionsCard productId={product.id} />}
                 {showProductDetailsWidgets ? (
                   <>
                     {productTaxes}

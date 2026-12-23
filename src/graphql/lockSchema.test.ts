@@ -84,6 +84,25 @@ describe("resolveLockedSchemaFields", () => {
   });
 });
 
+describe("product question operations", () => {
+  it.each([
+    "QuestionAnswerDocument",
+    "QuestionPublishDocument",
+    "QuestionHideDocument",
+    "QuestionUnhideDocument",
+    "StaffProductQuestionsDocument",
+    "ProductQuestionsDocument",
+    "StaffProductQuestionCountsDocument",
+  ])("serves %s on the staging schema without a lock", name => {
+    // Arrange
+    const document = generatedDocuments[name as keyof typeof generatedDocuments] as DocumentNode;
+
+    // Act / Assert
+    expect(isOperationLockedOut(document, "staging")).toBe(false);
+    expect(print(document)).not.toContain("@lockSchema");
+  });
+});
+
 describe("operation-level @lockSchema", () => {
   // No shipped operation carries an operation-level lock right now — `exportGiftCards` was the
   // last one and it is gone from the app together with its UI. Kept inline so the behaviour stays

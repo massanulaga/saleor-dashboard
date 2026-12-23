@@ -819,6 +819,9 @@ import type {
   ProductMetadataUpdated,
   ProductOrder,
   ProductPricingInfo,
+  ProductQuestion,
+  ProductQuestionCountableConnection,
+  ProductQuestionCountableEdge,
   ProductReorderAttributeValues,
   ProductStockFilterInput,
   ProductTranslatableContent,
@@ -941,6 +944,11 @@ import type {
   PromotionWhereInput,
   PublishableChannelListingInput,
   Query,
+  QuestionAnswer,
+  QuestionAsk,
+  QuestionHide,
+  QuestionPublish,
+  QuestionUnhide,
   ReducedRate,
   RefreshToken,
   RefundReasonReferenceTypeClear,
@@ -18305,6 +18313,46 @@ export type OptionalMutation = {
  */
   promotionUpdate?: Maybe<OptionalPromotionUpdate> | undefined;
   /**
+ * Sets the answer to a question. The answer is not shown to shoppers until the question is published.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: MANAGE_PRODUCTS.
+ */
+  questionAnswer?: Maybe<OptionalQuestionAnswer> | undefined;
+  /**
+ * Asks a question about a product as the authenticated shopper. A shopper can have at most 5 questions waiting for an answer at once; the next one is rejected.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: AUTHENTICATED_USER.
+ */
+  questionAsk?: Maybe<OptionalQuestionAsk> | undefined;
+  /**
+ * Hides a waiting or published question from shoppers. A hidden question can be restored with questionUnhide.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: MANAGE_PRODUCTS.
+ */
+  questionHide?: Maybe<OptionalQuestionHide> | undefined;
+  /**
+ * Publishes an answered question so shoppers can see it. Only a waiting question with a non-empty answer can be published.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: MANAGE_PRODUCTS.
+ */
+  questionPublish?: Maybe<OptionalQuestionPublish> | undefined;
+  /**
+ * Restores a hidden question. It becomes published when it has an answer and waiting when it has none.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: MANAGE_PRODUCTS.
+ */
+  questionUnhide?: Maybe<OptionalQuestionUnhide> | undefined;
+  /**
  * Updates RefundSettings. The `Page` (Model) Type will be cleared from `reasonReferenceType`. When it's cleared, passing reason reference to refund mutations is no longer accepted and will raise error.
  *
  * Added in Saleor 3.22.
@@ -26764,6 +26812,102 @@ export const defineProductPricingInfoFactory: DefineTypeFactoryInterface<
 > = defineTypeFactory;
 
 /**
+ * A question a shopper asked about a product, with the staff answer once given.
+ *
+ * Added in Saleor 3.24.
+ */
+export type OptionalProductQuestion = {
+  __typename?: 'ProductQuestion';
+  /** The answer text. Empty until a staff member answers. */
+  answer?: ProductQuestion['answer'] | undefined;
+  /**
+ * The shopper who asked the question. Visible only to staff with the manage products permission.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: MANAGE_PRODUCTS.
+ */
+  asker?: Maybe<OptionalUser> | undefined;
+  /**
+ * The first name of the shopper who asked the question. Null when the shopper has no first name.
+ *
+ * Added in Saleor 3.24.
+ */
+  askerFirstName?: ProductQuestion['askerFirstName'] | undefined;
+  /** When the question was submitted. */
+  createdAt?: ProductQuestion['createdAt'] | undefined;
+  /** The ID of the question. */
+  id?: ProductQuestion['id'] | undefined;
+  /**
+ * The product the question was asked about. Visible only to staff with the manage products permission.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: MANAGE_PRODUCTS.
+ */
+  product?: Maybe<OptionalProduct> | undefined;
+  /** The moderation status of the question. */
+  status?: ProductQuestion['status'] | undefined;
+  /** The question text. */
+  text?: ProductQuestion['text'] | undefined;
+};
+
+/**
+ * Define factory for {@link ProductQuestion} model.
+ *
+ * @param options
+ * @returns factory {@link ProductQuestionFactoryInterface}
+ */
+export const defineProductQuestionFactory: DefineTypeFactoryInterface<
+  OptionalProductQuestion,
+  {}
+> = defineTypeFactory;
+
+/**
+ * Represents a connection to a list of product questions.
+ *
+ * Added in Saleor 3.24.
+ */
+export type OptionalProductQuestionCountableConnection = {
+  __typename?: 'ProductQuestionCountableConnection';
+  edges?: OptionalProductQuestionCountableEdge[] | undefined;
+  /** Pagination data for this connection. */
+  pageInfo?: OptionalPageInfo | undefined;
+  /** A total count of items in the collection. */
+  totalCount?: ProductQuestionCountableConnection['totalCount'] | undefined;
+};
+
+/**
+ * Define factory for {@link ProductQuestionCountableConnection} model.
+ *
+ * @param options
+ * @returns factory {@link ProductQuestionCountableConnectionFactoryInterface}
+ */
+export const defineProductQuestionCountableConnectionFactory: DefineTypeFactoryInterface<
+  OptionalProductQuestionCountableConnection,
+  {}
+> = defineTypeFactory;
+
+export type OptionalProductQuestionCountableEdge = {
+  __typename?: 'ProductQuestionCountableEdge';
+  /** A cursor for use in pagination. */
+  cursor?: ProductQuestionCountableEdge['cursor'] | undefined;
+  /** The item at the end of the edge. */
+  node?: OptionalProductQuestion | undefined;
+};
+
+/**
+ * Define factory for {@link ProductQuestionCountableEdge} model.
+ *
+ * @param options
+ * @returns factory {@link ProductQuestionCountableEdgeFactoryInterface}
+ */
+export const defineProductQuestionCountableEdgeFactory: DefineTypeFactoryInterface<
+  OptionalProductQuestionCountableEdge,
+  {}
+> = defineTypeFactory;
+
+/**
  * Reorder product attribute values.
  *
  * Requires one of the following permissions: MANAGE_PRODUCTS.
@@ -30632,6 +30776,12 @@ export type OptionalQuery = {
   plugins?: Maybe<OptionalPluginCountableConnection> | undefined;
   /** Look up a product by ID. Requires one of the following permissions to include the unpublished items: MANAGE_ORDERS, MANAGE_DISCOUNTS, MANAGE_PRODUCTS. */
   product?: Maybe<OptionalProduct> | undefined;
+  /**
+ * List of questions asked about a product. Shoppers see only published questions; staff with the manage products permission see every status.
+ *
+ * Added in Saleor 3.24.
+ */
+  productQuestions?: Maybe<OptionalProductQuestion[]> | undefined;
   /** Look up a product type by ID. */
   productType?: Maybe<OptionalProductType> | undefined;
   /** List of the shop's product types. */
@@ -30690,6 +30840,14 @@ export type OptionalQuery = {
   shippingZones?: Maybe<OptionalShippingZoneCountableConnection> | undefined;
   /** Return information about the shop. */
   shop?: OptionalShop | undefined;
+  /**
+ * List of questions asked about any product, newest first. Available only to staff with the manage products permission.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: MANAGE_PRODUCTS.
+ */
+  staffProductQuestions?: Maybe<OptionalProductQuestionCountableConnection> | undefined;
   /**
  * List of the shop's staff users.
  *
@@ -30818,6 +30976,136 @@ export type OptionalQuery = {
  */
 export const defineQueryFactory: DefineTypeFactoryInterface<
   OptionalQuery,
+  {}
+> = defineTypeFactory;
+
+/**
+ * Sets the answer to a question. The answer is not shown to shoppers until the question is published.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: MANAGE_PRODUCTS.
+ */
+export type OptionalQuestionAnswer = {
+  __typename?: 'QuestionAnswer';
+  errors?: OptionalProductError[] | undefined;
+  productErrors?: OptionalProductError[] | undefined;
+  /** The question with its answer. */
+  question?: Maybe<OptionalProductQuestion> | undefined;
+};
+
+/**
+ * Define factory for {@link QuestionAnswer} model.
+ *
+ * @param options
+ * @returns factory {@link QuestionAnswerFactoryInterface}
+ */
+export const defineQuestionAnswerFactory: DefineTypeFactoryInterface<
+  OptionalQuestionAnswer,
+  {}
+> = defineTypeFactory;
+
+/**
+ * Asks a question about a product as the authenticated shopper. A shopper can have at most 5 questions waiting for an answer at once; the next one is rejected.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: AUTHENTICATED_USER.
+ */
+export type OptionalQuestionAsk = {
+  __typename?: 'QuestionAsk';
+  errors?: OptionalProductError[] | undefined;
+  productErrors?: OptionalProductError[] | undefined;
+  /** The question that was submitted. */
+  question?: Maybe<OptionalProductQuestion> | undefined;
+};
+
+/**
+ * Define factory for {@link QuestionAsk} model.
+ *
+ * @param options
+ * @returns factory {@link QuestionAskFactoryInterface}
+ */
+export const defineQuestionAskFactory: DefineTypeFactoryInterface<
+  OptionalQuestionAsk,
+  {}
+> = defineTypeFactory;
+
+/**
+ * Hides a waiting or published question from shoppers. A hidden question can be restored with questionUnhide.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: MANAGE_PRODUCTS.
+ */
+export type OptionalQuestionHide = {
+  __typename?: 'QuestionHide';
+  errors?: OptionalProductError[] | undefined;
+  productErrors?: OptionalProductError[] | undefined;
+  /** The hidden question. */
+  question?: Maybe<OptionalProductQuestion> | undefined;
+};
+
+/**
+ * Define factory for {@link QuestionHide} model.
+ *
+ * @param options
+ * @returns factory {@link QuestionHideFactoryInterface}
+ */
+export const defineQuestionHideFactory: DefineTypeFactoryInterface<
+  OptionalQuestionHide,
+  {}
+> = defineTypeFactory;
+
+/**
+ * Publishes an answered question so shoppers can see it. Only a waiting question with a non-empty answer can be published.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: MANAGE_PRODUCTS.
+ */
+export type OptionalQuestionPublish = {
+  __typename?: 'QuestionPublish';
+  errors?: OptionalProductError[] | undefined;
+  productErrors?: OptionalProductError[] | undefined;
+  /** The published question. */
+  question?: Maybe<OptionalProductQuestion> | undefined;
+};
+
+/**
+ * Define factory for {@link QuestionPublish} model.
+ *
+ * @param options
+ * @returns factory {@link QuestionPublishFactoryInterface}
+ */
+export const defineQuestionPublishFactory: DefineTypeFactoryInterface<
+  OptionalQuestionPublish,
+  {}
+> = defineTypeFactory;
+
+/**
+ * Restores a hidden question. It becomes published when it has an answer and waiting when it has none.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: MANAGE_PRODUCTS.
+ */
+export type OptionalQuestionUnhide = {
+  __typename?: 'QuestionUnhide';
+  errors?: OptionalProductError[] | undefined;
+  productErrors?: OptionalProductError[] | undefined;
+  /** The restored question. */
+  question?: Maybe<OptionalProductQuestion> | undefined;
+};
+
+/**
+ * Define factory for {@link QuestionUnhide} model.
+ *
+ * @param options
+ * @returns factory {@link QuestionUnhideFactoryInterface}
+ */
+export const defineQuestionUnhideFactory: DefineTypeFactoryInterface<
+  OptionalQuestionUnhide,
   {}
 > = defineTypeFactory;
 

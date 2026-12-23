@@ -7430,6 +7430,12 @@ export enum ProductOrderField {
   TYPE = 'TYPE'
 }
 
+export enum ProductQuestionStatus {
+  HIDDEN = 'HIDDEN',
+  PUBLISHED = 'PUBLISHED',
+  WAITING = 'WAITING'
+}
+
 export type ProductStockFilterInput = {
   quantity?: InputMaybe<IntRangeInput>;
   warehouseIds?: InputMaybe<Array<Scalars['ID']['input']>>;
@@ -14366,6 +14372,58 @@ export type ProductVariantGeneratorExistingVariantsQueryVariables = Exact<{
 
 
 export type ProductVariantGeneratorExistingVariantsQuery = { __typename: 'Query', product: { __typename: 'Product', id: string, productVariants: { __typename: 'ProductVariantCountableConnection', pageInfo: { __typename: 'PageInfo', hasNextPage: boolean, endCursor: string | null }, edges: Array<{ __typename: 'ProductVariantCountableEdge', node: { __typename: 'ProductVariant', id: string, sku: string | null, attributes: Array<{ __typename: 'SelectedAttribute', attribute: { __typename: 'Attribute', id: string }, values: Array<{ __typename: 'AttributeValue', id: string, slug: string | null }> }> } }> } | null } | null };
+
+export type QuestionAnswerMutationVariables = Exact<{
+  questionId: Scalars['ID']['input'];
+  answer: Scalars['String']['input'];
+}>;
+
+
+export type QuestionAnswerMutation = { __typename: 'Mutation', questionAnswer: { __typename: 'QuestionAnswer', question: { __typename: 'ProductQuestion', id: string, answer: string, status: ProductQuestionStatus } | null, errors: Array<{ __typename: 'ProductError', code: ProductErrorCode, field: string | null, message: string | null }> } | null };
+
+export type QuestionPublishMutationVariables = Exact<{
+  questionId: Scalars['ID']['input'];
+}>;
+
+
+export type QuestionPublishMutation = { __typename: 'Mutation', questionPublish: { __typename: 'QuestionPublish', question: { __typename: 'ProductQuestion', id: string, status: ProductQuestionStatus } | null, errors: Array<{ __typename: 'ProductError', code: ProductErrorCode, field: string | null, message: string | null }> } | null };
+
+export type QuestionHideMutationVariables = Exact<{
+  questionId: Scalars['ID']['input'];
+}>;
+
+
+export type QuestionHideMutation = { __typename: 'Mutation', questionHide: { __typename: 'QuestionHide', question: { __typename: 'ProductQuestion', id: string, status: ProductQuestionStatus } | null, errors: Array<{ __typename: 'ProductError', code: ProductErrorCode, field: string | null, message: string | null }> } | null };
+
+export type QuestionUnhideMutationVariables = Exact<{
+  questionId: Scalars['ID']['input'];
+}>;
+
+
+export type QuestionUnhideMutation = { __typename: 'Mutation', questionUnhide: { __typename: 'QuestionUnhide', question: { __typename: 'ProductQuestion', id: string, status: ProductQuestionStatus } | null, errors: Array<{ __typename: 'ProductError', code: ProductErrorCode, field: string | null, message: string | null }> } | null };
+
+export type StaffProductQuestionsQueryVariables = Exact<{
+  status?: InputMaybe<ProductQuestionStatus>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+}>;
+
+
+export type StaffProductQuestionsQuery = { __typename: 'Query', staffProductQuestions: { __typename: 'ProductQuestionCountableConnection', edges: Array<{ __typename: 'ProductQuestionCountableEdge', node: { __typename: 'ProductQuestion', id: string, text: string, status: ProductQuestionStatus, createdAt: any, product: { __typename: 'Product', id: string, name: string } | null } }>, pageInfo: { __typename: 'PageInfo', hasNextPage: boolean, hasPreviousPage: boolean, startCursor: string | null, endCursor: string | null } } | null };
+
+export type ProductQuestionsQueryVariables = Exact<{
+  productId: Scalars['ID']['input'];
+}>;
+
+
+export type ProductQuestionsQuery = { __typename: 'Query', productQuestions: Array<{ __typename: 'ProductQuestion', id: string, text: string, answer: string, status: ProductQuestionStatus, askerFirstName: string | null, createdAt: any, product: { __typename: 'Product', id: string, name: string } | null }> | null };
+
+export type StaffProductQuestionCountsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type StaffProductQuestionCountsQuery = { __typename: 'Query', waiting: { __typename: 'ProductQuestionCountableConnection', totalCount: number | null } | null, published: { __typename: 'ProductQuestionCountableConnection', totalCount: number | null } | null, hidden: { __typename: 'ProductQuestionCountableConnection', totalCount: number | null } | null, all: { __typename: 'ProductQuestionCountableConnection', totalCount: number | null } | null };
 
 export type RefundSettingsUpdateMutationVariables = Exact<{
   refundSettingsInput: RefundSettingsUpdateInput;

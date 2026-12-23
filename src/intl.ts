@@ -578,6 +578,11 @@ export const sectionNames = defineMessages({
     defaultMessage: "Products",
     description: "products section name",
   },
+  questions: {
+    id: "XK5tEh",
+    defaultMessage: "Questions",
+    description: "questions section name",
+  },
   sales: {
     id: "kJQczl",
     defaultMessage: "Sales",
