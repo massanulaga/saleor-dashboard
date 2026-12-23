@@ -100,6 +100,71 @@ describe("QuestionDetail", () => {
     expect(screen.queryByRole("button", { name: "Publish" })).not.toBeInTheDocument();
   });
 
+  it("publishes a waiting question with a saved answer by its id", async () => {
+    const publish = jest.fn().mockResolvedValue({ data: {} });
+
+    (useQuestionPublishMutation as jest.Mock).mockReturnValue([publish, { loading: false }]);
+    (useProductQuestionsQuery as jest.Mock).mockReturnValue({
+      data: { productQuestions: [question({ answer: "Yes, machine wash cold." })] },
+      loading: false,
+    });
+
+    renderDetail();
+    await userEvent.click(screen.getByRole("button", { name: "Publish" }));
+
+    await waitFor(() =>
+      expect(publish).toHaveBeenCalledWith(
+        expect.objectContaining({
+          variables: { questionId: "UHJvZHVjdFF1ZXN0aW9uOjE=" },
+        }),
+      ),
+    );
+  });
+
+  it("hides a waiting question by its id", async () => {
+    const hide = jest.fn().mockResolvedValue({ data: {} });
+
+    (useQuestionHideMutation as jest.Mock).mockReturnValue([hide, { loading: false }]);
+    (useProductQuestionsQuery as jest.Mock).mockReturnValue({
+      data: { productQuestions: [question({})] },
+      loading: false,
+    });
+
+    renderDetail();
+    await userEvent.click(screen.getByRole("button", { name: "Hide (spam, rude)" }));
+
+    await waitFor(() =>
+      expect(hide).toHaveBeenCalledWith(
+        expect.objectContaining({
+          variables: { questionId: "UHJvZHVjdFF1ZXN0aW9uOjE=" },
+        }),
+      ),
+    );
+  });
+
+  it("moves a hidden question back to waiting by its id", async () => {
+    const unhide = jest.fn().mockResolvedValue({ data: {} });
+
+    (useQuestionUnhideMutation as jest.Mock).mockReturnValue([unhide, { loading: false }]);
+    (useProductQuestionsQuery as jest.Mock).mockReturnValue({
+      data: {
+        productQuestions: [question({ status: ProductQuestionStatus.HIDDEN })],
+      },
+      loading: false,
+    });
+
+    renderDetail();
+    await userEvent.click(screen.getByRole("button", { name: "Move back to waiting" }));
+
+    await waitFor(() =>
+      expect(unhide).toHaveBeenCalledWith(
+        expect.objectContaining({
+          variables: { questionId: "UHJvZHVjdFF1ZXN0aW9uOjE=" },
+        }),
+      ),
+    );
+  });
+
   it("shows a not-found message when the question is not in the product's list", async () => {
     (useProductQuestionsQuery as jest.Mock).mockReturnValue({
       data: { productQuestions: [] },
