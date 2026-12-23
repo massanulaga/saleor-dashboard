@@ -19462,7 +19462,7 @@ export type ProductVariantGeneratorExistingVariantsQueryHookResult = ReturnType<
 export type ProductVariantGeneratorExistingVariantsLazyQueryHookResult = ReturnType<typeof useProductVariantGeneratorExistingVariantsLazyQuery>;
 export type ProductVariantGeneratorExistingVariantsQueryResult = Apollo.QueryResult<Types.ProductVariantGeneratorExistingVariantsQuery, Types.ProductVariantGeneratorExistingVariantsQueryVariables>;
 export const QuestionAnswerDocument = gql`
-    mutation QuestionAnswer($questionId: ID!, $answer: String!) @lockSchema(schema: "main") {
+    mutation QuestionAnswer($questionId: ID!, $answer: String!) {
   questionAnswer(questionId: $questionId, answer: $answer) {
     question {
       id
@@ -19503,7 +19503,7 @@ export type QuestionAnswerMutationHookResult = ReturnType<typeof useQuestionAnsw
 export type QuestionAnswerMutationResult = Apollo.MutationResult<Types.QuestionAnswerMutation>;
 export type QuestionAnswerMutationOptions = Apollo.BaseMutationOptions<Types.QuestionAnswerMutation, Types.QuestionAnswerMutationVariables>;
 export const QuestionPublishDocument = gql`
-    mutation QuestionPublish($questionId: ID!) @lockSchema(schema: "main") {
+    mutation QuestionPublish($questionId: ID!) {
   questionPublish(questionId: $questionId) {
     question {
       id
@@ -19542,7 +19542,7 @@ export type QuestionPublishMutationHookResult = ReturnType<typeof useQuestionPub
 export type QuestionPublishMutationResult = Apollo.MutationResult<Types.QuestionPublishMutation>;
 export type QuestionPublishMutationOptions = Apollo.BaseMutationOptions<Types.QuestionPublishMutation, Types.QuestionPublishMutationVariables>;
 export const QuestionHideDocument = gql`
-    mutation QuestionHide($questionId: ID!) @lockSchema(schema: "main") {
+    mutation QuestionHide($questionId: ID!) {
   questionHide(questionId: $questionId) {
     question {
       id
@@ -19581,7 +19581,7 @@ export type QuestionHideMutationHookResult = ReturnType<typeof useQuestionHideMu
 export type QuestionHideMutationResult = Apollo.MutationResult<Types.QuestionHideMutation>;
 export type QuestionHideMutationOptions = Apollo.BaseMutationOptions<Types.QuestionHideMutation, Types.QuestionHideMutationVariables>;
 export const QuestionUnhideDocument = gql`
-    mutation QuestionUnhide($questionId: ID!) @lockSchema(schema: "main") {
+    mutation QuestionUnhide($questionId: ID!) {
   questionUnhide(questionId: $questionId) {
     question {
       id
@@ -19620,7 +19620,7 @@ export type QuestionUnhideMutationHookResult = ReturnType<typeof useQuestionUnhi
 export type QuestionUnhideMutationResult = Apollo.MutationResult<Types.QuestionUnhideMutation>;
 export type QuestionUnhideMutationOptions = Apollo.BaseMutationOptions<Types.QuestionUnhideMutation, Types.QuestionUnhideMutationVariables>;
 export const StaffProductQuestionsDocument = gql`
-    query StaffProductQuestions($status: ProductQuestionStatus, $first: Int, $after: String, $last: Int, $before: String) @lockSchema(schema: "main") {
+    query StaffProductQuestions($status: ProductQuestionStatus, $first: Int, $after: String, $last: Int, $before: String) {
   staffProductQuestions(
     status: $status
     first: $first
@@ -19682,7 +19682,7 @@ export type StaffProductQuestionsQueryHookResult = ReturnType<typeof useStaffPro
 export type StaffProductQuestionsLazyQueryHookResult = ReturnType<typeof useStaffProductQuestionsLazyQuery>;
 export type StaffProductQuestionsQueryResult = Apollo.QueryResult<Types.StaffProductQuestionsQuery, Types.StaffProductQuestionsQueryVariables>;
 export const ProductQuestionsDocument = gql`
-    query ProductQuestions($productId: ID!) @lockSchema(schema: "main") {
+    query ProductQuestions($productId: ID!) {
   productQuestions(productId: $productId) {
     id
     text
@@ -19726,7 +19726,7 @@ export type ProductQuestionsQueryHookResult = ReturnType<typeof useProductQuesti
 export type ProductQuestionsLazyQueryHookResult = ReturnType<typeof useProductQuestionsLazyQuery>;
 export type ProductQuestionsQueryResult = Apollo.QueryResult<Types.ProductQuestionsQuery, Types.ProductQuestionsQueryVariables>;
 export const StaffProductQuestionCountsDocument = gql`
-    query StaffProductQuestionCounts @lockSchema(schema: "main") {
+    query StaffProductQuestionCounts {
   waiting: staffProductQuestions(status: WAITING, first: 1) {
     totalCount
   }

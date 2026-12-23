@@ -7,7 +7,7 @@ export const staffProductQuestions = gql`
     $after: String
     $last: Int
     $before: String
-  ) @lockSchema(schema: "main") {
+  ) {
     staffProductQuestions(
       status: $status
       first: $first
@@ -38,7 +38,7 @@ export const staffProductQuestions = gql`
 `;
 
 export const productQuestions = gql`
-  query ProductQuestions($productId: ID!) @lockSchema(schema: "main") {
+  query ProductQuestions($productId: ID!) {
     productQuestions(productId: $productId) {
       id
       text
@@ -55,7 +55,7 @@ export const productQuestions = gql`
 `;
 
 export const staffProductQuestionCounts = gql`
-  query StaffProductQuestionCounts @lockSchema(schema: "main") {
+  query StaffProductQuestionCounts {
     waiting: staffProductQuestions(status: WAITING, first: 1) {
       totalCount
     }

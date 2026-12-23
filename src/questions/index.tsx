@@ -1,6 +1,5 @@
 import { Route } from "@dashboard/components/Router";
 import { WindowTitle } from "@dashboard/components/WindowTitle";
-import { isMainSchema } from "@dashboard/graphql/schemaVersion";
 import { sectionNames } from "@dashboard/intl";
 import { parseQs } from "@dashboard/url-utils";
 import { useIntl } from "react-intl";
@@ -30,10 +29,6 @@ const QuestionDetailView = ({ match }: RouteComponentProps<{ id: string }>) => {
 
 export const QuestionSection = () => {
   const intl = useIntl();
-
-  if (!isMainSchema()) {
-    return null;
-  }
 
   return (
     <>
