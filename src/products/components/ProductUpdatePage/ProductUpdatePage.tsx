@@ -53,7 +53,6 @@ import {
   type SearchProductsQuery,
   type TaxClassBaseFragment,
 } from "@dashboard/graphql";
-import { isMainSchema } from "@dashboard/graphql/schemaVersion";
 import { useBackLinkWithState } from "@dashboard/hooks/useBackLinkWithState";
 import { type FormChange, type SubmitPromise } from "@dashboard/hooks/useForm";
 import useNavigator from "@dashboard/hooks/useNavigator";
@@ -843,7 +842,7 @@ const ProductUpdatePage = ({
                   productId={product?.id}
                   variantsCatalogError={Boolean(doctorVariantsError)}
                 />
-                {product?.id && isMainSchema() && <ProductQuestionsCard productId={product.id} />}
+                {product?.id && <ProductQuestionsCard productId={product.id} />}
                 {showProductDetailsWidgets ? (
                   <>
                     {productTaxes}
