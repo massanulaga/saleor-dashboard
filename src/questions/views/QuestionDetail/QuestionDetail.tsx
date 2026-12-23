@@ -48,11 +48,6 @@ const messages = defineMessages({
     defaultMessage: "Write the answer shoppers will see",
     description: "question detail answer field label",
   },
-  saveAnswer: {
-    id: "Qb6cIM",
-    defaultMessage: "Save answer",
-    description: "question detail button saving the answer text",
-  },
   publish: {
     id: "M4teaX",
     defaultMessage: "Publish",
@@ -191,10 +186,6 @@ export const QuestionDetail = ({ questionId, productId }: QuestionDetailProps) =
     return true;
   };
 
-  const handleSave = () => {
-    void saveAnswer();
-  };
-
   const handlePublish = async () => {
     if (answerText.trim() === "") {
       setShowEmptyError(true);
@@ -315,9 +306,6 @@ export const QuestionDetail = ({ questionId, productId }: QuestionDetailProps) =
         <Box display="flex" gap={2}>
           {!isHidden && (
             <>
-              <Button variant="secondary" disabled={isBusy || draft === null} onClick={handleSave}>
-                {intl.formatMessage(messages.saveAnswer)}
-              </Button>
               <Button disabled={isBusy} onClick={() => void handlePublish()}>
                 {intl.formatMessage(messages.publish)}
               </Button>
