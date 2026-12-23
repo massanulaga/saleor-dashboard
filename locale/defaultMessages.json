@@ -2854,6 +2854,10 @@
     "context": "delete custom app",
     "string": "By deleting this extension, you will delete all the data and webhooks regarding this extension."
   },
+  "80ZPt5": {
+    "context": "product page question row when no answer was written",
+    "string": "No answer yet."
+  },
   "80g19N": {
     "string": "View on GitHub"
   },
@@ -3577,6 +3581,10 @@
     "context": "create attribute dialog header",
     "string": "Create attribute"
   },
+  "APBu20": {
+    "context": "question detail section heading for the answer",
+    "string": "Answer"
+  },
   "APWrR9": {
     "context": "attribute detail cogs menu, opens the delete-confirmation dialog",
     "string": "Delete attribute"
@@ -4299,6 +4307,10 @@
   "CYZse9": {
     "context": "card description",
     "string": "Expand or restrict group's permissions to access certain part of saleor system."
+  },
+  "Cdsafb": {
+    "context": "product page button opening the waiting questions list",
+    "string": "Review waiting questions"
   },
   "Cf7i/g": {
     "context": "Info box title when product is not published",
@@ -5565,6 +5577,10 @@
   "GxsQuO": {
     "string": "You must select at least one gift"
   },
+  "GyNsOa": {
+    "context": "question detail button hiding a published question",
+    "string": "Hide"
+  },
   "GyXEWS": {
     "string": "App created"
   },
@@ -6396,6 +6412,10 @@
     "context": "voucher status",
     "string": "Scheduled"
   },
+  "JjPsdk": {
+    "context": "product page card heading for shopper questions",
+    "string": "Questions and answers"
+  },
   "JjeZEG": {
     "context": "section header",
     "string": "Organize Product"
@@ -7013,6 +7033,10 @@
     "context": "PDP schematic label for product attributes on the storefront",
     "string": "Product details"
   },
+  "M4teaX": {
+    "context": "question detail button publishing a question",
+    "string": "Publish"
+  },
   "M59tVJ": {
     "string": "Saleor Gift Card"
   },
@@ -7361,6 +7385,10 @@
     "context": "channel inventory card header count",
     "string": "{count} assigned"
   },
+  "NFn+0T": {
+    "context": "question detail notification after restoring a hidden question",
+    "string": "Question moved back to waiting"
+  },
   "NGWTE4": {
     "string": "Create webhook/extension manually"
   },
@@ -7459,6 +7487,10 @@
   "NaEM7l": {
     "context": "section header",
     "string": "Customer attributes"
+  },
+  "NdZphL": {
+    "context": "question detail page when the question is missing",
+    "string": "This question could not be found."
   },
   "NelCIl": {
     "context": "content section name",
@@ -7634,6 +7666,10 @@
   "OFTsI1": {
     "string": "Attempts:"
   },
+  "OGCfTl": {
+    "context": "product page card count of questions waiting for staff",
+    "string": "{count} waiting"
+  },
   "OGemtu": {
     "context": "payment status",
     "string": "Partially refunded"
@@ -7709,6 +7745,10 @@
   "OWF2HL": {
     "context": "parenthetical marker on legacy channel setting radio option",
     "string": "legacy"
+  },
+  "OXPieT": {
+    "context": "question detail page heading",
+    "string": "Answer a question"
   },
   "OYDVIa": {
     "context": "review row status when SEO slug, title, and description are set",
@@ -7896,6 +7936,10 @@
   "P7PLVj": {
     "string": "Date"
   },
+  "P8WDwo": {
+    "context": "question detail notification after hiding",
+    "string": "Question hidden"
+  },
   "P8vgix": {
     "context": "select all model types preset label",
     "string": "All model types"
@@ -7966,6 +8010,10 @@
   "PNq9W/": {
     "context": "back button",
     "string": "Back"
+  },
+  "POnIE8": {
+    "context": "question detail button restoring a hidden question",
+    "string": "Move back to waiting"
   },
   "PQlz1k": {
     "context": "Message when entity is not in any channel",
@@ -8256,6 +8304,10 @@
     "context": "button",
     "string": "Create customer"
   },
+  "QLjSHM": {
+    "context": "questions list question text column header",
+    "string": "Question"
+  },
   "QM9P8G": {
     "context": "dialog header",
     "string": "Assign Attribute"
@@ -8315,6 +8367,10 @@
   "QZVD+5": {
     "context": "button, unassign attribute from object",
     "string": "Unassign and save"
+  },
+  "Qb6cIM": {
+    "context": "question detail button saving the answer text",
+    "string": "Save answer"
   },
   "QclvqG": {
     "context": "input label",
@@ -10173,10 +10229,6 @@
     "context": "gift card sidebar, intro when only assignedToEmail is set",
     "string": "Restricted to {email}. No customer account is linked — typically from guest checkout. Assign a customer to attach an account, or remove the restriction."
   },
-  "X37mMf": {
-    "context": "questions list question text column header",
-    "string": "Question"
-  },
   "X4+lB+": {
     "context": "link to tax classes settings",
     "string": "Tax settings"
@@ -11739,6 +11791,10 @@
     "context": "accessible label for toast dismiss button",
     "string": "Close notification"
   },
+  "bzzfW2": {
+    "context": "question detail line naming the shopper's first name",
+    "string": "Asked by {name}"
+  },
   "c/hq1S": {
     "context": "warehouse pickup advanced section",
     "string": "Advanced"
@@ -12954,6 +13010,10 @@
     "context": "error message",
     "string": "Only pre-authorized payments can be captured"
   },
+  "gL8Lgp": {
+    "context": "product page card empty state for shopper questions",
+    "string": "No questions yet."
+  },
   "gM6g0w": {
     "context": "channels list setup/health column",
     "string": "Setup"
@@ -13263,6 +13323,10 @@
   "hTLCC2": {
     "context": "channel publication date",
     "string": "Will become published on {date}"
+  },
+  "hUeNxg": {
+    "context": "question detail link back to the questions list",
+    "string": "Back to questions"
   },
   "hVPucN": {
     "string": "Light Mode"
@@ -14439,6 +14503,10 @@
     "context": "aria-label for the error icon inside a channel issue badge",
     "string": "Error"
   },
+  "kz/z8x": {
+    "context": "question detail section heading for the shopper's question",
+    "string": "Question"
+  },
   "kzSE40": {
     "context": "link text to countries section",
     "string": "Countries"
@@ -15410,6 +15478,10 @@
     "context": "order status",
     "string": "Unfulfilled"
   },
+  "oBQOgr": {
+    "context": "question detail notification after publishing",
+    "string": "Question published"
+  },
   "oC8ex3": {
     "context": "product type kind option description",
     "string": "Sold like a product; buying it issues a gift card customers can spend."
@@ -15456,6 +15528,10 @@
   "oKUPKP": {
     "context": "reference types multiselect label for model entity",
     "string": "Model types"
+  },
+  "oL/z2c": {
+    "context": "question detail status for a waiting question",
+    "string": "Waiting"
   },
   "oL7VUz": {
     "string": "Order Metadata"
@@ -16375,6 +16451,10 @@
     "context": "error message",
     "string": "Only draft orders can be edited"
   },
+  "r/+ffo": {
+    "context": "question detail button hiding a waiting question",
+    "string": "Hide (spam, rude)"
+  },
   "r/sk/h": {
     "context": "number of included postal code ranges",
     "string": "{number, plural, one {# included postal code range} other {# included postal code ranges}}"
@@ -16844,6 +16924,10 @@
     "context": "bulk publish review step description",
     "string": "Set prices in {currency} for each product. Cost price and stock are optional. Values apply to all variants of that product."
   },
+  "sa1pAE": {
+    "context": "question detail status for a hidden question",
+    "string": "Hidden"
+  },
   "scHVdW": {
     "context": "button",
     "string": "Assign product"
@@ -17117,6 +17201,10 @@
   "tZ/9Sl": {
     "string": "Invite user/staff member"
   },
+  "tZWbmV": {
+    "context": "question detail note for a published question",
+    "string": "Shown on the product page."
+  },
   "tZnV8L": {
     "context": "Header row stock label",
     "string": "Stock"
@@ -17140,6 +17228,10 @@
   "tf+OkY": {
     "context": "link to edit variant metadata",
     "string": "Edit on variant page"
+  },
+  "tfgx8P": {
+    "context": "question detail error when publishing without an answer",
+    "string": "Write an answer before publishing."
   },
   "th06kZ": {
     "context": "dialog body asking to confirm product removal from draft order",
@@ -17744,6 +17836,10 @@
   "vHn/ii": {
     "context": "promotion save composition segment for active dates",
     "string": "schedule"
+  },
+  "vJhp48": {
+    "context": "question detail status for a published question",
+    "string": "Published"
   },
   "vKVMsA": {
     "context": "toast description pointing merchants to inline field errors",
@@ -18756,6 +18852,10 @@
   "ybaLoZ": {
     "string": "Search through channels"
   },
+  "ybfRiM": {
+    "context": "question detail page note about who can publish or hide",
+    "string": "Only staff who can manage products can publish or hide questions."
+  },
   "ycMLN9": {
     "context": "warehouses section name",
     "string": "Warehouses"
@@ -18798,6 +18898,10 @@
   "ynhBeQ": {
     "context": "created gift card code label",
     "string": "Gift card code"
+  },
+  "ynl9Yr": {
+    "context": "question detail notification after saving the answer",
+    "string": "Answer saved"
   },
   "ypW4Mi": {
     "context": "button refreshing page",
@@ -18864,6 +18968,10 @@
   "z1y9oL": {
     "context": "file attribute type",
     "string": "File"
+  },
+  "z2W9tN": {
+    "context": "question detail answer field label",
+    "string": "Write the answer shoppers will see"
   },
   "z2m5wn": {
     "context": "account settings empty state description",
@@ -19125,6 +19233,10 @@
   "zjkAMs": {
     "context": "header",
     "string": "Translation Sale \"{saleName}\" - {languageCode}"
+  },
+  "zk8OC9": {
+    "context": "questions list page note on ordering",
+    "string": "Questions shoppers asked on product pages, newest first."
   },
   "zkfMxY": {
     "context": "create channel dialog description",

@@ -14963,6 +14963,46 @@ export type Mutation = {
    */
   promotionUpdate: Maybe<PromotionUpdate>;
   /**
+   * Sets the answer to a question. The answer is not shown to shoppers until the question is published.
+   *
+   * Added in Saleor 3.24.
+   *
+   * Requires one of the following permissions: MANAGE_PRODUCTS.
+   */
+  questionAnswer: Maybe<QuestionAnswer>;
+  /**
+   * Asks a question about a product as the authenticated shopper. A shopper can have at most 5 questions waiting for an answer at once; the next one is rejected.
+   *
+   * Added in Saleor 3.24.
+   *
+   * Requires one of the following permissions: AUTHENTICATED_USER.
+   */
+  questionAsk: Maybe<QuestionAsk>;
+  /**
+   * Hides a waiting or published question from shoppers. A hidden question can be restored with questionUnhide.
+   *
+   * Added in Saleor 3.24.
+   *
+   * Requires one of the following permissions: MANAGE_PRODUCTS.
+   */
+  questionHide: Maybe<QuestionHide>;
+  /**
+   * Publishes an answered question so shoppers can see it. Only a waiting question with a non-empty answer can be published.
+   *
+   * Added in Saleor 3.24.
+   *
+   * Requires one of the following permissions: MANAGE_PRODUCTS.
+   */
+  questionPublish: Maybe<QuestionPublish>;
+  /**
+   * Restores a hidden question. It becomes published when it has an answer and waiting when it has none.
+   *
+   * Added in Saleor 3.24.
+   *
+   * Requires one of the following permissions: MANAGE_PRODUCTS.
+   */
+  questionUnhide: Maybe<QuestionUnhide>;
+  /**
    * Updates RefundSettings. The `Page` (Model) Type will be cleared from `reasonReferenceType`. When it's cleared, passing reason reference to refund mutations is no longer accepted and will raise error.
    *
    * Added in Saleor 3.22.
@@ -17087,6 +17127,33 @@ export type MutationPromotionUpdateArgs = {
   externalReference: InputMaybe<Scalars['String']['input']>;
   id: InputMaybe<Scalars['ID']['input']>;
   input: PromotionUpdateInput;
+};
+
+
+export type MutationQuestionAnswerArgs = {
+  answer: Scalars['String']['input'];
+  questionId: Scalars['ID']['input'];
+};
+
+
+export type MutationQuestionAskArgs = {
+  productId: Scalars['ID']['input'];
+  text: Scalars['String']['input'];
+};
+
+
+export type MutationQuestionHideArgs = {
+  questionId: Scalars['ID']['input'];
+};
+
+
+export type MutationQuestionPublishArgs = {
+  questionId: Scalars['ID']['input'];
+};
+
+
+export type MutationQuestionUnhideArgs = {
+  questionId: Scalars['ID']['input'];
 };
 
 
@@ -26778,6 +26845,12 @@ export type Query = {
   plugins: Maybe<PluginCountableConnection>;
   /** Look up a product by ID. Requires one of the following permissions to include the unpublished items: MANAGE_ORDERS, MANAGE_DISCOUNTS, MANAGE_PRODUCTS. */
   product: Maybe<Product>;
+  /**
+   * List of questions asked about a product. Shoppers see only published questions; staff with the manage products permission see every status.
+   *
+   * Added in Saleor 3.24.
+   */
+  productQuestions: Maybe<Array<ProductQuestion>>;
   /** Look up a product type by ID. */
   productType: Maybe<ProductType>;
   /** List of the shop's product types. */
@@ -27354,6 +27427,11 @@ export type QueryProductArgs = {
 };
 
 
+export type QueryProductQuestionsArgs = {
+  productId: Scalars['ID']['input'];
+};
+
+
 export type QueryProductTypeArgs = {
   id: Scalars['ID']['input'];
 };
@@ -27611,6 +27689,86 @@ export type QueryWebhookArgs = {
 
 export type QueryWebhookSamplePayloadArgs = {
   eventType: WebhookSampleEventTypeEnum;
+};
+
+/**
+ * Sets the answer to a question. The answer is not shown to shoppers until the question is published.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: MANAGE_PRODUCTS.
+ */
+export type QuestionAnswer = {
+  __typename: 'QuestionAnswer';
+  errors: Array<ProductError>;
+  /** @deprecated Use `errors` field instead. */
+  productErrors: Array<ProductError>;
+  /** The question with its answer. */
+  question: Maybe<ProductQuestion>;
+};
+
+/**
+ * Asks a question about a product as the authenticated shopper. A shopper can have at most 5 questions waiting for an answer at once; the next one is rejected.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: AUTHENTICATED_USER.
+ */
+export type QuestionAsk = {
+  __typename: 'QuestionAsk';
+  errors: Array<ProductError>;
+  /** @deprecated Use `errors` field instead. */
+  productErrors: Array<ProductError>;
+  /** The question that was submitted. */
+  question: Maybe<ProductQuestion>;
+};
+
+/**
+ * Hides a waiting or published question from shoppers. A hidden question can be restored with questionUnhide.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: MANAGE_PRODUCTS.
+ */
+export type QuestionHide = {
+  __typename: 'QuestionHide';
+  errors: Array<ProductError>;
+  /** @deprecated Use `errors` field instead. */
+  productErrors: Array<ProductError>;
+  /** The hidden question. */
+  question: Maybe<ProductQuestion>;
+};
+
+/**
+ * Publishes an answered question so shoppers can see it. Only a waiting question with a non-empty answer can be published.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: MANAGE_PRODUCTS.
+ */
+export type QuestionPublish = {
+  __typename: 'QuestionPublish';
+  errors: Array<ProductError>;
+  /** @deprecated Use `errors` field instead. */
+  productErrors: Array<ProductError>;
+  /** The published question. */
+  question: Maybe<ProductQuestion>;
+};
+
+/**
+ * Restores a hidden question. It becomes published when it has an answer and waiting when it has none.
+ *
+ * Added in Saleor 3.24.
+ *
+ * Requires one of the following permissions: MANAGE_PRODUCTS.
+ */
+export type QuestionUnhide = {
+  __typename: 'QuestionUnhide';
+  errors: Array<ProductError>;
+  /** @deprecated Use `errors` field instead. */
+  productErrors: Array<ProductError>;
+  /** The restored question. */
+  question: Maybe<ProductQuestion>;
 };
 
 /** Represents a reduced VAT rate for a particular type of goods. */

@@ -18,7 +18,12 @@ import { commonMessages } from "@dashboard/intl";
 import { Box, Text } from "@saleor/macaw-ui-next";
 import { defineMessages, useIntl } from "react-intl";
 
-import { questionListUrl, type QuestionListUrlQueryParams, QuestionListUrlTab } from "../../urls";
+import {
+  questionDetailUrl,
+  questionListUrl,
+  type QuestionListUrlQueryParams,
+  QuestionListUrlTab,
+} from "../../urls";
 import {
   getActiveQuestionTab,
   getQuestionListVariables,
@@ -30,6 +35,11 @@ const messages = defineMessages({
     id: "KKfyg1",
     defaultMessage: "Questions",
     description: "questions list page heading",
+  },
+  subtitle: {
+    id: "zk8OC9",
+    defaultMessage: "Questions shoppers asked on product pages, newest first.",
+    description: "questions list page note on ordering",
   },
   tabWaiting: {
     id: "rNxluQ",
@@ -148,8 +158,11 @@ export const QuestionList = ({ params }: QuestionListProps) => {
 
   return (
     <>
-      <Text as="h1" size={8} fontWeight="bold" marginBottom={4}>
+      <Text as="h1" size={8} fontWeight="bold" marginBottom={1}>
         {intl.formatMessage(messages.title)}
+      </Text>
+      <Text as="p" size={3} color="default2" marginBottom={4}>
+        {intl.formatMessage(messages.subtitle)}
       </Text>
       <TabContainer>
         {Object.values(QuestionListUrlTab).map(tab => (
@@ -175,7 +188,14 @@ export const QuestionList = ({ params }: QuestionListProps) => {
         </TableHead>
         <TableBody>
           {edges.map(({ node }) => (
-            <TableRow key={node.id}>
+            <TableRow
+              key={node.id}
+              onClick={
+                node.product
+                  ? () => navigate(questionDetailUrl(node.id, node.product.id))
+                  : undefined
+              }
+            >
               <TableCell>{node.text}</TableCell>
               <TableCell>{getQuestionProductName(node.product)}</TableCell>
               <TableCell>
