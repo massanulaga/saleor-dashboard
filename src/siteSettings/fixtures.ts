@@ -43,6 +43,8 @@ export const shop: SiteSettingsQuery["shop"] = {
   preserveAllAddressFields: false,
   passwordLoginMode: PasswordLoginModeEnum.ENABLED,
   allowStorefrontTraffic: true,
+  announcementBarEnabled: false,
+  announcementBarMessage: "",
   reserveStockDurationAnonymousUser: 10,
   reserveStockDurationAuthenticatedUser: 10,
   limitQuantityPerCheckout: 50,

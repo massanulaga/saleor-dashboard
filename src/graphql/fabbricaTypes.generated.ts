@@ -29555,6 +29555,18 @@ export type Shop = ObjectWithMetadata & {
    */
   allowStorefrontTraffic: Scalars['Boolean']['output'];
   /**
+   * Determines whether the shop announcement bar is shown on the storefront. The bar is shown only when this is enabled and the message is not empty.
+   *
+   * Added in Saleor 3.24.
+   */
+  announcementBarEnabled: Scalars['Boolean']['output'];
+  /**
+   * Text of the shop announcement bar. Empty when no message is set.
+   *
+   * Added in Saleor 3.24.
+   */
+  announcementBarMessage: Scalars['String']['output'];
+  /**
    * List of announcements for this shop.
    *
    * Requires one of the following permissions: AUTHENTICATED_STAFF_USER.
@@ -29877,6 +29889,18 @@ export type ShopSettingsInput = {
    * Added in Saleor 3.23.
    */
   allowStorefrontTraffic: InputMaybe<Scalars['Boolean']['input']>;
+  /**
+   * Determines whether the shop announcement bar is shown on the storefront. The bar is shown only when this is enabled and the message is not empty.
+   *
+   * Added in Saleor 3.24.
+   */
+  announcementBarEnabled: InputMaybe<Scalars['Boolean']['input']>;
+  /**
+   * Text of the shop announcement bar, up to 255 characters. Set to an empty string to show no message.
+   *
+   * Added in Saleor 3.24.
+   */
+  announcementBarMessage: InputMaybe<Scalars['String']['input']>;
   /**
    * Charge taxes on shipping.
    * @deprecated To enable taxes for a shipping method, assign a tax class to the shipping method with `shippingPriceCreate` or `shippingPriceUpdate` mutations.

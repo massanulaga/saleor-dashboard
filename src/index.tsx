@@ -2,6 +2,7 @@ import "@saleor/macaw-ui-next/style";
 import "./index.css";
 
 import { ApolloProvider } from "@apollo/client";
+import { announcementSettingsPath } from "@dashboard/announcement/urls";
 import { history, Route, Router } from "@dashboard/components/Router";
 import { customerTypesPath } from "@dashboard/customerTypes/urls";
 import { AppExtensionPopupProvider } from "@dashboard/extensions/components/AppExtensionContext/AppExtensionContextProvider";
@@ -109,6 +110,9 @@ const NotificationsSettingsRoute = lazy(() =>
   import("./notificationsSettings/route").then(m => ({
     default: m.NotificationsSettingsRoute,
   })),
+);
+const AnnouncementSettingsRoute = lazy(() =>
+  import("./announcement/route").then(m => ({ default: m.AnnouncementSettingsRoute })),
 );
 
 if (GTM_ID) {
@@ -343,6 +347,11 @@ const Routes = () => {
                         permissions={[PermissionEnum.MANAGE_PLUGINS]}
                         path={notificationsSettingsPath}
                         component={NotificationsSettingsRoute}
+                      />
+                      <SectionRoute
+                        permissions={[PermissionEnum.MANAGE_SETTINGS]}
+                        path={announcementSettingsPath}
+                        component={AnnouncementSettingsRoute}
                       />
                       <SectionRoute path="/taxes" component={TaxesSection} />
                       <SectionRoute

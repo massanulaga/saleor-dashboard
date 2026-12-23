@@ -1,4 +1,4 @@
-import { Box, Checkbox, Text } from "@saleor/macaw-ui-next";
+import { Box, Checkbox, Text, Toggle } from "@saleor/macaw-ui-next";
 import { type MouseEvent, type ReactNode } from "react";
 
 import styles from "./SettingsToggleRow.module.css";
@@ -11,6 +11,7 @@ interface SettingsToggleRowProps {
   disabled?: boolean;
   onCheckedChange: (checked: boolean) => void;
   id?: string;
+  control?: "checkbox" | "switch";
   "data-test-id"?: string;
 }
 
@@ -36,6 +37,7 @@ export const SettingsToggleRow = ({
   disabled = false,
   onCheckedChange,
   id,
+  control = "checkbox",
   "data-test-id": dataTestId,
 }: SettingsToggleRowProps): React.ReactNode => {
   const handleRowClick = (event: MouseEvent): void => {
@@ -71,13 +73,22 @@ export const SettingsToggleRow = ({
         ) : null}
       </Box>
       <Box flexShrink="0" paddingTop={0.5} onClick={(event: MouseEvent) => event.stopPropagation()}>
-        <Checkbox
-          name={name}
-          checked={checked}
-          disabled={disabled}
-          onCheckedChange={value => onCheckedChange(value === true)}
-          data-test-id={dataTestId}
-        />
+        {control === "switch" ? (
+          <Toggle
+            pressed={checked}
+            disabled={disabled}
+            onPressedChange={onCheckedChange}
+            data-test-id={dataTestId}
+          />
+        ) : (
+          <Checkbox
+            name={name}
+            checked={checked}
+            disabled={disabled}
+            onCheckedChange={value => onCheckedChange(value === true)}
+            data-test-id={dataTestId}
+          />
+        )}
       </Box>
     </Box>
   );
